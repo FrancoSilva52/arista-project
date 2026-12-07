@@ -1,4 +1,4 @@
-namespace ProyectoFinal.Common.DTOs;
+namespace Arista.Common.DTOs;
 
 /// <summary>
 /// Una página de resultados. Es genérica: sirve para cualquier DTO (PagedResult&lt;ProductDto&gt;).

@@ -1,6 +1,6 @@
 using Microsoft.OpenApi;
 
-namespace ProyectoFinal.PresentationLayer.Extensions;
+namespace Arista.PresentationLayer.Extensions;
 
 public static class SwaggerExtensions
 {
@@ -12,7 +12,7 @@ public static class SwaggerExtensions
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(options =>
         {
-            options.SwaggerDoc("v1", new OpenApiInfo { Title = "ProyectoFinal API", Version = "v1" });
+            options.SwaggerDoc("v1", new OpenApiInfo { Title = "Arista API", Version = "v1" });
 
             options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
             {

@@ -3,13 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProyectoFinal.PresentationLayer", "ProyectoFinal.PresentationLayer\ProyectoFinal.PresentationLayer.csproj", "{23DF5BB6-5C64-44F3-B169-D03F98AAAEA4}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Arista.PresentationLayer", "Arista.PresentationLayer\Arista.PresentationLayer.csproj", "{23DF5BB6-5C64-44F3-B169-D03F98AAAEA4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProyectoFinal.BusinessLayer", "ProyectoFinal.BusinessLayer\ProyectoFinal.BusinessLayer.csproj", "{649FB741-C84A-4B32-AC45-8EEFB6677944}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Arista.BusinessLayer", "Arista.BusinessLayer\Arista.BusinessLayer.csproj", "{649FB741-C84A-4B32-AC45-8EEFB6677944}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProyectoFinal.DataAccessLayer", "ProyectoFinal.DataAccessLayer\ProyectoFinal.DataAccessLayer.csproj", "{A530A778-F0E2-415C-80C3-B475DEA4328C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Arista.DataAccessLayer", "Arista.DataAccessLayer\Arista.DataAccessLayer.csproj", "{A530A778-F0E2-415C-80C3-B475DEA4328C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProyectoFinal.Common", "ProyectoFinal.Common\ProyectoFinal.Common.csproj", "{700A4050-5346-49DD-AB34-8C0447275BD2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Arista.Common", "Arista.Common\Arista.Common.csproj", "{700A4050-5346-49DD-AB34-8C0447275BD2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

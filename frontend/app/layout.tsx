@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Proyecto Final",
+  title: "Arista",
   description: "MVP del trabajo final del bootcamp",
 };
 

@@ -1,8 +1,10 @@
-# ── Secretos y variables de entorno ─────────────────────────
+# ── Secretos: configuración local ───────────────────────────
+# Frontend: .env.local y demás (sí se sube .env.example)
 .env
 .env.*
 !.env.example
-appsettings.*.local.json
+# Backend: cada uno tiene su appsettings.Development.json (como en GO, appsettings.*.json no se sube)
+appsettings.*.json
 
 # ── .NET ────────────────────────────────────────────────────
 bin/

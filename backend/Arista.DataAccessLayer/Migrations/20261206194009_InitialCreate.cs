@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace ProyectoFinal.DataAccessLayer.Migrations
+namespace Arista.DataAccessLayer.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

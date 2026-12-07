@@ -1,4 +1,4 @@
-namespace ProyectoFinal.PresentationLayer.Middlewares;
+namespace Arista.PresentationLayer.Middlewares;
 
 /// <summary>
 /// Atrapa en un solo lugar cualquier excepción que suba desde controladores,

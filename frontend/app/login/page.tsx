@@ -1,4 +1,4 @@
-
+// Pantalla pendiente: acá va el formulario de login (por ejemplo con una Server Action y useActionState).
 export default function LoginPage() {
   return (
     <main className="mx-auto w-full max-w-md px-4 py-16">

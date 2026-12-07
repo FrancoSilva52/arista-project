@@ -2,7 +2,7 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
-namespace ProyectoFinal.PresentationLayer.Extensions;
+namespace Arista.PresentationLayer.Extensions;
 
 public static class JwtExtensions
 {
@@ -19,8 +19,8 @@ public static class JwtExtensions
         {
             throw new InvalidOperationException(
                 "Falta JwtSettings:SecretKey (mínimo 32 caracteres). " +
-                "En local: JwtSettings__SecretKey en el archivo .env.dev de la raíz. " +
-                "Publicado: variable de entorno JwtSettings__SecretKey.");
+                "En tu compu: en appsettings.Development.json. " +
+                "Publicada: variable de entorno JwtSettings__SecretKey.");
         }
 
         services.AddAuthentication(options =>

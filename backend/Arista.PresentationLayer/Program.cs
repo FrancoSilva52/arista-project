@@ -1,30 +1,31 @@
-using Microsoft.EntityFrameworkCore;
-using ProyectoFinal.DataAccessLayer.Data;
-using ProyectoFinal.PresentationLayer.Extensions;
-using ProyectoFinal.PresentationLayer.Middlewares;
-
-// Variables de entorno locales: .env.dev en la raíz del repo (antes de crear el builder,
-// así también aplica ASPNETCORE_ENVIRONMENT).
-DotEnvLoader.Load(".env.dev");
+using Arista.BusinessLayer.Extensions;
+using Arista.DataAccessLayer.Extensions;
+using Arista.PresentationLayer.Extensions;
+using Arista.PresentationLayer.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Configuración, como en GO: appsettings.json (se sube, sin valores reales) y después
+// appsettings.{Entorno}.json (en tu compu, appsettings.Development.json: NO se sube).
+// Las variables de entorno van al final y pisan todo: así se configura la API publicada.
+builder
+    .Configuration.AddJsonFile(
+        $"appsettings.{builder.Environment.EnvironmentName}.json",
+        optional: true,
+        reloadOnChange: false
+    )
+    .AddEnvironmentVariables();
 
 // ─────────────────────────────────────────────────────────────
 // 1) Registrar servicios (todo ANTES de Build)
 // ─────────────────────────────────────────────────────────────
 
-// Base de datos: SQL Server con Entity Framework Core.
-// El nombre "DefaultConnection" tiene que coincidir con el de appsettings.
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+// Cada capa registra lo suyo con un método de extensión (primero lo más "profundo").
+builder.Services.AddDataAccessLayer(builder.Configuration);   // DbContext (SQL Server) y repositorios
+builder.Services.AddBusinessLayer();                          // servicios
 
-// Repositorios (capa de datos) y servicios (capa de negocio). Primero lo más "profundo".
-// builder.Services.AddScoped<IProductRepository, ProductRepository>();
-// builder.Services.AddScoped<IProductService, ProductService>();
-
-// CORS: qué frontends pueden llamar a la API. Los orígenes salen de appsettings (Cors:AllowedOrigins).
-var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
-                     ?? new[] { "http://localhost:3000" };
+// CORS: qué frontends pueden llamar a la API (Cors:AllowedOrigins; en tu compu, http://localhost:3000).
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFront", policy =>

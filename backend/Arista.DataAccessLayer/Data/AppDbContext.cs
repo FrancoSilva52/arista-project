@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace ProyectoFinal.DataAccessLayer.Data;
+namespace Arista.DataAccessLayer.Data;
 
 /// <summary>
 /// La sesión con la base de datos. Todavía no tiene tablas: por cada modelo que

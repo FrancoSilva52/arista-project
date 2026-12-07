@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace ProyectoFinal.PresentationLayer.Controllers;
+namespace Arista.PresentationLayer.Controllers;
 
 /// <summary>
 /// Endpoint de prueba: sirve para comprobar que la API está levantada
@@ -16,7 +16,7 @@ public class HealthController : ControllerBase
         return Ok(new
         {
             status = "ok",
-            service = "ProyectoFinal API",
+            service = "Arista API",
             timestamp = DateTime.UtcNow
         });
     }
