@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Capa de negocio (BL): servicios (reglas) y DTOs. Referencia hacia abajo: Datos y Common. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ProyectoFinal.DataAccessLayer\ProyectoFinal.DataAccessLayer.csproj" />
+    <ProjectReference Include="..\ProyectoFinal.Common\ProyectoFinal.Common.csproj" />
+  </ItemGroup>
+
+</Project>
