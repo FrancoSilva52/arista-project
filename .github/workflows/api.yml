@@ -1,0 +1,28 @@
+name: Publicar la API en MonsterASP
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/api.yml"]   # si solo cambia el front, no se publica la API
+  workflow_dispatch:                                     # botón para correrlo a mano
+
+jobs:
+  build_and_deploy:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar .NET (la misma versión que el equipo)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: backend/global.json
+
+      - name: Compilar y publicar
+        run: dotnet publish backend/Arista.PresentationLayer -c Release -o ./publish --runtime win-x86
+
+      - name: Subir a MonsterASP por Web Deploy
+        uses: rasmusbuchholdt/simply-web-deploy@2.1.0
+        with:
+          website-name: ${{ secrets.WEBSITE_NAME }}
+          server-computer-name: ${{ secrets.SERVER_COMPUTER_NAME }}
+          server-username: ${{ secrets.SERVER_USERNAME }}
+          server-password: ${{ secrets.SERVER_PASSWORD }}
