@@ -49,11 +49,10 @@ var app = builder.Build();
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();   // temprano: atrapa errores de todo lo que sigue
 
-if (app.Environment.IsDevelopment())
-{
+
     app.UseSwagger();
     app.UseSwaggerUI();   // → /swagger
-}
+
 
 app.UseCors("AllowFront");     // antes de autenticación (preflight OPTIONS sin token)
 app.UseAuthentication();       // ¿quién sos?
