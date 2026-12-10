@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Arista.DataAccessLayer.Data;
+using Arista.DataAccessLayer.Repositories;
 
 namespace Arista.DataAccessLayer.Extensions;
 
@@ -19,7 +20,7 @@ public static class DataAccessLayerExtensions
 
         // Repositorios (primero lo más "profundo"):
         // services.AddScoped<IProductRepository, ProductRepository>();
-
+        services.AddScoped<ITipoContenedorRepository, TipoContenedorRepository>();
         return services;
     }
 }

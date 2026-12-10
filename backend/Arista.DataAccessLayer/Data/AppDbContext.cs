@@ -1,23 +1,27 @@
 using Microsoft.EntityFrameworkCore;
+using Arista.DataAccessLayer.Models;
 
 namespace Arista.DataAccessLayer.Data;
 
 /// <summary>
-/// La sesión con la base de datos. Todavía no tiene tablas: por cada modelo que
-/// se guarde, agregá su DbSet (en plural) y creá una migración.
+/// La sesión con la base de datos. Por cada modelo que se guarde,
+/// agregamos su DbSet y creamos una migración.
 /// </summary>
 public class AppDbContext : DbContext
 {
-    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
+    // Constructor: recibe las opciones de configuración de la base de datos.
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+    {
+    }
 
-    // Ejemplo (cuando exista el modelo):
-    // public DbSet<Product> Products { get; set; }
+    // Representa el conjunto de tipos de contenedor que podemos consultar y administrar.
+    public DbSet<TipoContenedor> TiposContenedor { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        // Carga todas las clases IEntityTypeConfiguration<T> de la carpeta Configurations.
+        // Carga automáticamente las configuraciones de la carpeta Configurations.
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
 }
