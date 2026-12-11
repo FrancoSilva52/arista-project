@@ -1,13 +1,5 @@
-import HealthStatus from '@/components/HealthStatus';
+import { HomeComponent } from "@/src/home";
 
 export default function Home() {
-  return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-16">
-      <h1 className="text-3xl font-bold">Arista</h1>
-      <p className="text-zinc-600 dark:text-zinc-400">
-        Esqueleto del proyecto. Esta página comprueba que el frontend llega al backend.
-      </p>
-      <HealthStatus />
-    </main>
-  );
+  return <HomeComponent />;
 }
