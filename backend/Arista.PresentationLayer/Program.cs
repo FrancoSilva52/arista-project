@@ -2,6 +2,7 @@ using Arista.BusinessLayer.Extensions;
 using Arista.DataAccessLayer.Extensions;
 using Arista.PresentationLayer.Extensions;
 using Arista.PresentationLayer.Middlewares;
+using Arista.DataAccessLayer.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -42,6 +43,8 @@ builder.Services.AddControllers();
 builder.Services.AddSwaggerWithJwt();
 
 var app = builder.Build();
+
+await app.Services.UseInitialDataSeedAsync(builder.Configuration);
 
 // ─────────────────────────────────────────────────────────────
 // 2) Pipeline de middlewares (el orden importa)
