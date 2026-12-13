@@ -13,7 +13,7 @@ export default function NotFound() {
         Puede que el container que buscás ya no esté publicado.
       </p>
       <Link
-        href="/#containers"
+        href="/contenedores"
         className="mt-6 inline-block rounded-md bg-marca px-5 py-3 font-semibold text-white transition-colors hover:bg-marca-oscuro"
       >
         Ver el catálogo

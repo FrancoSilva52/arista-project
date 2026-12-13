@@ -1,0 +1,47 @@
+
+export type Disponibilidad = 'Disponible' | 'Reservado' | 'Alquilado' | 'Vendido';
+export type Modalidad = 'Venta' | 'Alquiler' | 'Ambas';
+export type Moneda = 'USD' | 'ARS';
+
+export interface PagedResult<T> {
+  items: T[];
+  totalCount: number;
+  pageIndex: number;
+  pageSize: number;
+  totalPages: number;
+  hasPreviousPage: boolean;
+  hasNextPage: boolean;
+}
+
+export interface ContenedorListado {
+  id: number;
+  titulo: string;
+  slug: string;
+  tipoContenedorId: number;
+  tipo: string;
+  medida: string;
+  medidaTexto: string;
+  condicion: string;
+  modalidad: Modalidad;
+  precio: number | null;
+  precioAlquilerMensual: number | null;
+  moneda: Moneda;
+  disponibilidad: Disponibilidad;
+  destacado: boolean;
+  imagenPrincipalUrl: string | null;
+}
+
+export interface Imagen {
+  id: number;
+  url: string;
+  orden: number;
+  esPrincipal: boolean;
+}
+
+export interface ContenedorDetalle extends ContenedorListado {
+  descripcion: string | null;
+  medidaDetalle: string | null;
+  capacidad: string | null;
+  ubicacion: string | null;
+  imagenes: Imagen[];
+}

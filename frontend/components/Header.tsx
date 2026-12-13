@@ -59,7 +59,7 @@ export default function HeaderComponents() {
                 </Link>
               </li>
               <li>
-                <Link href="/#containers" className={dropdownLinkClassName}>
+                <Link href="/contenedores" className={dropdownLinkClassName}>
                   Containers
                 </Link>
               </li>
