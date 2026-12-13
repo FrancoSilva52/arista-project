@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Arista.BusinessLayer.Services;
+using Arista.BusinessLayer.Services.Interfaces;
+using Arista.BusinessLayer.Services.Imagenes;
 
 namespace Arista.BusinessLayer.Extensions;
 
@@ -11,6 +13,7 @@ public static class BusinessLayerExtensions
         services.AddScoped<IContenedorService, ContenedorService>();
         services.AddScoped<IImagenService, ImagenService>();
         services.AddScoped<IConfiguracionService, ConfiguracionService>();
+        services.AddScoped<IImageStorageService, CloudinaryImageStorageService>();
 
         services.AddScoped<IJwtService, JwtService>();
         services.AddScoped<IAuthService, AuthService>();
