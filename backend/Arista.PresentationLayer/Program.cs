@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Arista.BusinessLayer.Extensions;
 using Arista.DataAccessLayer.Extensions;
 using Arista.PresentationLayer.Extensions;
@@ -38,7 +39,8 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddJwtAuthentication(builder.Configuration);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddSwaggerWithJwt();
 
 var app = builder.Build();

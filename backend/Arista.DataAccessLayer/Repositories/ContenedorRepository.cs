@@ -44,6 +44,24 @@ public class ContenedorRepository : IContenedorRepository
         return (items, total);
     }
 
+    public async Task<(List<Contenedor> Items, int Total)> ListarAdminAsync(int page, int pageSize)
+    {
+        var query = _context.Contenedores.AsNoTracking().Where(c => c.Activo);
+
+        var total = await query.CountAsync();
+
+        var items = await query
+            .Include(c => c.TipoContenedor)
+            .Include(c => c.Imagenes.Where(i => i.EsPrincipal))
+            .OrderByDescending(c => c.FechaModificacion ?? c.FechaAlta)
+            .ThenByDescending(c => c.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
+
+        return (items, total);
+    }
+
     public async Task AgregarAsync(Contenedor contenedor)
     {
         await _context.Contenedores.AddAsync(contenedor);

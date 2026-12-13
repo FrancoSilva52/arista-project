@@ -28,6 +28,7 @@ public static class DataAccessLayerExtensions
         services.AddScoped<IImagenRepository, ImagenRepository>();
         services.AddScoped<ITipoContenedorRepository, TipoContenedorRepository>();
         services.AddScoped<IConfiguracionRepository, ConfiguracionRepository>();
+        services.AddScoped<IMovimientoRepository, MovimientoRepository>();
         return services;
     }
 }

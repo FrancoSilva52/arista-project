@@ -1,4 +1,4 @@
-﻿using Arista.DataAccessLayer.Models.Enums;
+using Arista.DataAccessLayer.Models.Enums;
 
 namespace Arista.DataAccessLayer.Models;
 
@@ -30,4 +30,5 @@ public class Contenedor
     public DateTime? FechaModificacion { get; set; }
 
     public List<ImagenContenedor> Imagenes { get; set; } = new();
+    public List<MovimientoContenedor> Movimientos { get; set; } = new();
 }

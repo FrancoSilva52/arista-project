@@ -203,6 +203,45 @@ namespace Arista.DataAccessLayer.Migrations
                     b.ToTable("ImagenesContenedor", (string)null);
                 });
 
+            modelBuilder.Entity("Arista.DataAccessLayer.Models.MovimientoContenedor", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comentario")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("ContenedorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("DisponibilidadAnterior")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("DisponibilidadNueva")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Usuario")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContenedorId", "Fecha");
+
+                    b.ToTable("MovimientosContenedor", (string)null);
+                });
+
             modelBuilder.Entity("Arista.DataAccessLayer.Models.TipoContenedor", b =>
                 {
                     b.Property<int>("Id")
@@ -475,6 +514,17 @@ namespace Arista.DataAccessLayer.Migrations
                     b.Navigation("Contenedor");
                 });
 
+            modelBuilder.Entity("Arista.DataAccessLayer.Models.MovimientoContenedor", b =>
+                {
+                    b.HasOne("Arista.DataAccessLayer.Models.Contenedor", "Contenedor")
+                        .WithMany("Movimientos")
+                        .HasForeignKey("ContenedorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Contenedor");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -529,6 +579,8 @@ namespace Arista.DataAccessLayer.Migrations
             modelBuilder.Entity("Arista.DataAccessLayer.Models.Contenedor", b =>
                 {
                     b.Navigation("Imagenes");
+
+                    b.Navigation("Movimientos");
                 });
 
             modelBuilder.Entity("Arista.DataAccessLayer.Models.TipoContenedor", b =>
