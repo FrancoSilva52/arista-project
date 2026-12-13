@@ -1,5 +1,6 @@
-﻿using Arista.BusinessLayer.DTOs.Contenedores;
+using Arista.BusinessLayer.DTOs.Contenedores;
 using Arista.BusinessLayer.Mappers;
+using Arista.Common.DTOs;
 using Arista.DataAccessLayer.Repositories;
 
 namespace Arista.BusinessLayer.Services;
@@ -23,5 +24,21 @@ public class ContenedorService : IContenedorService
             ?? throw new KeyNotFoundException($"No existe el contenedor {id}");
 
         return ContenedorMapper.ToDetalleDto(contenedor);
+    }
+
+    public async Task<PagedResult<ContenedorListadoDto>> ListarPublicosAsync(int page, int pageSize)
+    {
+        if (page < 1) page = 1;
+        if (pageSize < 1 || pageSize > 48) pageSize = 12;
+
+        var (items, total) = await _repository.ListarPublicosAsync(page, pageSize);
+
+        return new PagedResult<ContenedorListadoDto>
+        {
+            Items = items.Select(ContenedorMapper.ToListadoDto).ToList(),
+            TotalCount = total,
+            PageIndex = page,
+            PageSize = pageSize
+        };
     }
 }
