@@ -20,3 +20,9 @@ export function preciosTexto(c: { modalidad: Modalidad; precio: number | null; p
   }
   return lineas;
 }
+
+export function formatoFecha(iso: string) {
+  return new Intl.DateTimeFormat('es-AR', {
+    dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Argentina/Buenos_Aires',
+  }).format(new Date(iso));
+}

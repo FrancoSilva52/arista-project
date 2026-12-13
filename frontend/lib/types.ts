@@ -52,3 +52,12 @@ export interface TipoContenedor {
 }
 
 export type ResultadoAccion = { error?: string } | undefined;
+
+export interface Movimiento {
+  id: number;
+  disponibilidadAnterior: Disponibilidad | null;
+  disponibilidadNueva: Disponibilidad;
+  comentario: string | null;
+  usuario: string;
+  fecha: string;
+}

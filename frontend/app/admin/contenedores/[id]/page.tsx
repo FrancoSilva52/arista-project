@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import ContenedorForm from '@/components/admin/ContenedorForm';
+import HistorialContenedor from '@/components/admin/HistorialContenedor';
 import { actualizarContenedor } from '@/actions/contenedores';
 import { apiServer, ApiError } from '@/lib/api-server';
 import { conSesion } from '@/lib/admin';
@@ -31,11 +32,16 @@ async function Edicion({ params }: { params: PageProps<'/admin/contenedores/[id]
   ]);
 
   return (
-    <ContenedorForm
-      tipos={tipos}
-      accion={actualizarContenedor.bind(null, id)}
-      valoresIniciales={aValoresFormulario(contenedor)}
-      textoBoton="Guardar cambios"
-    />
+    <>
+      <ContenedorForm
+        tipos={tipos}
+        accion={actualizarContenedor.bind(null, id)}
+        valoresIniciales={aValoresFormulario(contenedor)}
+        textoBoton="Guardar cambios"
+      />
+      <Suspense fallback={<p className="mt-12 text-sm text-neutro-oscuro">Cargando historial…</p>}>
+        <HistorialContenedor contenedorId={id} />
+      </Suspense>
+    </>
   );
 }
