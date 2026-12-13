@@ -2,6 +2,7 @@ using Arista.BusinessLayer.Extensions;
 using Arista.DataAccessLayer.Extensions;
 using Arista.PresentationLayer.Extensions;
 using Arista.PresentationLayer.Middlewares;
+using Arista.DataAccessLayer.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,17 +44,18 @@ builder.Services.AddSwaggerWithJwt();
 
 var app = builder.Build();
 
+await app.Services.UseInitialDataSeedAsync(builder.Configuration);
+
 // ─────────────────────────────────────────────────────────────
 // 2) Pipeline de middlewares (el orden importa)
 // ─────────────────────────────────────────────────────────────
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();   // temprano: atrapa errores de todo lo que sigue
 
-if (app.Environment.IsDevelopment())
-{
+
     app.UseSwagger();
     app.UseSwaggerUI();   // → /swagger
-}
+
 
 app.UseCors("AllowFront");     // antes de autenticación (preflight OPTIONS sin token)
 app.UseAuthentication();       // ¿quién sos?
