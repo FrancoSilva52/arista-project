@@ -126,7 +126,7 @@ export default function HeaderComponents() {
               ) : mockUserRole === "seller" ? (
                 <>
                   <li>
-                    <Link href="/dashboard" className={dropdownLinkClassName}>
+                    <Link href="/admin/contenedores" className={dropdownLinkClassName}>
                       Panel de administración
                     </Link>
                   </li>

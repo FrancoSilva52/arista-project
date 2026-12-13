@@ -24,7 +24,8 @@ export async function apiServer<T>(path: string, init: RequestInit = {}): Promis
 
   if (!res.ok) {
     const body = await res.json().catch(() => null);
-    throw new ApiError(res.status, body?.error ?? body?.title ?? `Error ${res.status}`);
+    const primerError = body?.errors ? (Object.values(body.errors) as string[][])[0]?.[0] : undefined;
+    throw new ApiError(res.status, body?.error ?? primerError ?? body?.title ?? `Error ${res.status}`);
   }
   return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
 }

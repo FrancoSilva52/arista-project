@@ -45,3 +45,10 @@ export interface ContenedorDetalle extends ContenedorListado {
   ubicacion: string | null;
   imagenes: Imagen[];
 }
+
+export interface TipoContenedor {
+  id: number;
+  nombre: string;
+}
+
+export type ResultadoAccion = { error?: string } | undefined;

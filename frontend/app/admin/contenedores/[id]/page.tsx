@@ -1,0 +1,41 @@
+import { Suspense } from 'react';
+import { notFound } from 'next/navigation';
+import ContenedorForm from '@/components/admin/ContenedorForm';
+import { actualizarContenedor } from '@/actions/contenedores';
+import { apiServer, ApiError } from '@/lib/api-server';
+import { conSesion } from '@/lib/admin';
+import { aValoresFormulario } from '@/lib/schemas/contenedor';
+import type { ContenedorDetalle, TipoContenedor } from '@/lib/types';
+
+export default function EditarContenedorPage({ params }: PageProps<'/admin/contenedores/[id]'>) {
+  return (
+    <>
+      <h1 className="mb-6 text-2xl font-bold">Editar contenedor</h1>
+      <Suspense fallback={<p>Cargando…</p>}>
+        <Edicion params={params} />
+      </Suspense>
+    </>
+  );
+}
+
+async function Edicion({ params }: { params: PageProps<'/admin/contenedores/[id]'>['params'] }) {
+  const id = Number((await params).id);
+  if (!Number.isInteger(id) || id <= 0) notFound();
+
+  const [contenedor, tipos] = await Promise.all([
+    conSesion(() => apiServer<ContenedorDetalle>(`/admin/contenedores/${id}`)).catch((e) => {
+      if (e instanceof ApiError && e.status === 404) notFound();
+      throw e;
+    }),
+    apiServer<TipoContenedor[]>('/tipos-contenedor'),
+  ]);
+
+  return (
+    <ContenedorForm
+      tipos={tipos}
+      accion={actualizarContenedor.bind(null, id)}
+      valoresIniciales={aValoresFormulario(contenedor)}
+      textoBoton="Guardar cambios"
+    />
+  );
+}
