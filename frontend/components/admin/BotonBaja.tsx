@@ -30,11 +30,11 @@ export default function BotonBaja({ id, titulo }: { id: number; titulo: string }
         onClick={onClick}
         disabled={pendiente}
         aria-label={`Dar de baja ${titulo}`}
-        className={confirmando ? 'font-semibold text-red-700 underline' : 'text-red-600 underline'}
+        className={confirmando ? 'font-semibold text-alerta-oscuro underline' : 'font-semibold text-alerta underline-offset-2 hover:underline'}
       >
         {pendiente ? 'Borrando…' : confirmando ? '¿Seguro? Tocá de nuevo' : 'Dar de baja'}
       </button>
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && <span className="text-xs text-alerta">{error}</span>}
     </span>
   );
 }

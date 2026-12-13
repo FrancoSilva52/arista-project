@@ -10,12 +10,12 @@ export default function AdminContenedoresPage({ searchParams }: PageProps<'/admi
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Contenedores</h1>
-        <Link href="/admin/contenedores/nuevo" className="rounded bg-acento px-4 py-2 font-semibold text-tinta hover:bg-acento-oscuro">
+        <h1 className="text-2xl font-bold text-marca">Contenedores</h1>
+        <Link href="/admin/contenedores/nuevo" className="rounded-md bg-acento px-4 py-2 font-semibold text-tinta transition-colors hover:bg-acento-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">
           + Nuevo contenedor
         </Link>
       </div>
-      <Suspense fallback={<p>Cargando…</p>}>
+      <Suspense fallback={<p className="text-neutro-oscuro">Cargando…</p>}>
         <Listado searchParams={searchParams} />
       </Suspense>
     </>
@@ -29,7 +29,7 @@ async function Listado({ searchParams }: { searchParams: PageProps<'/admin/conte
     apiServer<PagedResult<ContenedorListado>>(`/admin/contenedores?page=${pagina}&pageSize=20`));
 
   if (data.items.length === 0) {
-    return <p className="rounded bg-superficie/60 p-6 text-center">Todavía no cargaste contenedores.</p>;
+    return <p className="rounded-md bg-superficie p-6 text-center text-neutro-oscuro">Todavía no cargaste contenedores.</p>;
   }
   return (
     <>

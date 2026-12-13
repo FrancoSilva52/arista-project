@@ -7,8 +7,8 @@ import type { TipoContenedor } from '@/lib/types';
 export default function NuevoContenedorPage() {
   return (
     <>
-      <h1 className="mb-6 text-2xl font-bold">Nuevo contenedor</h1>
-      <Suspense fallback={<p>Cargando…</p>}>
+      <h1 className="mb-6 text-2xl font-bold text-marca">Nuevo contenedor</h1>
+      <Suspense fallback={<p className="text-neutro-oscuro">Cargando…</p>}>
         <Formulario />
       </Suspense>
     </>

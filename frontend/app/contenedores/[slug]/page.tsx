@@ -65,7 +65,7 @@ async function Detalle({ params }: { params: PageProps<'/contenedores/[slug]'>['
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href={`/cotizar?contenedor=${c.id}`}
-            className="rounded-md bg-marca px-6 py-3 font-semibold text-white transition-colors hover:bg-marca-oscuro"
+            className="rounded-md bg-marca px-6 py-3 font-semibold text-fondo transition-colors hover:bg-marca-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento"
           >
             Solicitar cotización
           </Link>

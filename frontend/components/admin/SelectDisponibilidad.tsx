@@ -33,11 +33,11 @@ export default function SelectDisponibilidad({ id, valor }: { id: number; valor:
         disabled={pendiente}
         onChange={(e) => onChange(e.target.value as Disponibilidad)}
         aria-label="Disponibilidad"
-        className="rounded border px-2 py-1 text-sm"
+        className="rounded-md border border-neutro bg-fondo px-2 py-1 text-sm text-tinta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento"
       >
         {DISPONIBILIDADES.map((d) => <option key={d}>{d}</option>)}
       </select>
-      {error && <span className="max-w-48 text-xs text-red-600">{error}</span>}
+      {error && <span className="max-w-48 text-xs text-alerta">{error}</span>}
     </span>
   );
 }

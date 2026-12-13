@@ -10,8 +10,8 @@ import type { ContenedorDetalle, TipoContenedor } from '@/lib/types';
 export default function EditarContenedorPage({ params }: PageProps<'/admin/contenedores/[id]'>) {
   return (
     <>
-      <h1 className="mb-6 text-2xl font-bold">Editar contenedor</h1>
-      <Suspense fallback={<p>Cargando…</p>}>
+      <h1 className="mb-6 text-2xl font-bold text-marca">Editar contenedor</h1>
+      <Suspense fallback={<p className="text-neutro-oscuro">Cargando…</p>}>
         <Edicion params={params} />
       </Suspense>
     </>

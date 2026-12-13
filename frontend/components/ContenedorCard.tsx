@@ -6,7 +6,7 @@ export default function ContenedorCard({ c }: { c: ContenedorListado }) {
   return (
     <Link
       href={`/contenedores/${c.id}-${c.slug}`}
-      className="group overflow-hidden rounded-lg border border-superficie bg-white shadow-sm transition hover:shadow-md"
+      className="group overflow-hidden rounded-lg border border-superficie bg-fondo shadow-sm transition hover:shadow-md"
     >
       <div className="relative aspect-[4/3] bg-superficie">
         {/* eslint-disable-next-line @next/next/no-img-element */}

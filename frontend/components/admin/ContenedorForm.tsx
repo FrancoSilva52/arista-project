@@ -35,9 +35,9 @@ export default function ContenedorForm({ tipos, accion, valoresIniciales, textoB
     if (r?.error) setErrorServidor(r.error);
   };
 
-  const campo = 'rounded border border-neutro-oscuro/40 px-3 py-2 text-base';
-  const etiqueta = 'grid gap-1 text-sm font-medium';
-  const error = (msg?: string) => msg && <span className="text-xs text-red-600">{msg}</span>;
+  const campo = 'rounded-md border border-neutro bg-fondo px-3 py-2 text-base text-tinta placeholder:text-neutro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento';
+  const etiqueta = 'grid gap-1 text-sm font-medium text-tinta';
+  const error = (msg?: string) => msg && <span className="text-xs text-alerta">{msg}</span>;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="grid max-w-2xl gap-4" noValidate>
@@ -131,9 +131,9 @@ export default function ContenedorForm({ tipos, accion, valoresIniciales, textoB
         <textarea {...register('descripcion')} rows={5} className={campo} />
       </label>
 
-      {errorServidor && <p role="alert" className="rounded bg-red-50 p-3 text-sm text-red-700">{errorServidor}</p>}
+      {errorServidor && <p role="alert" className="rounded-md border border-alerta/40 bg-alerta/10 p-3 text-sm text-alerta-oscuro">{errorServidor}</p>}
 
-      <button disabled={isSubmitting} className="justify-self-start rounded bg-marca px-6 py-3 font-semibold text-white disabled:opacity-60">
+      <button disabled={isSubmitting} className="justify-self-start rounded-md bg-marca px-6 py-3 font-semibold text-fondo transition-colors hover:bg-marca-oscuro disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">
         {isSubmitting ? 'Guardando…' : textoBoton}
       </button>
     </form>
