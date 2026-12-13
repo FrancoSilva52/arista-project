@@ -1,4 +1,5 @@
-﻿
+
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,10 +10,34 @@ namespace Arista.DataAccessLayer.Data;
 
 public static class DataSeeder
 {
-    /// <summary>
+    public const string RolAdmin = "Admin";
+
+    public static async Task SeedAdminAsync(this IServiceProvider services, IConfiguration configuration)
+    {
+        var email = configuration["Admin:Email"];
+        var password = configuration["Admin:Password"];
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password)) return;
+
+        using var scope = services.CreateScope();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<Usuario>>();
+
+        if (!await roleManager.RoleExistsAsync(RolAdmin))
+            await roleManager.CreateAsync(new IdentityRole(RolAdmin));
+
+        if (await userManager.FindByEmailAsync(email) is not null) return;
+
+        var admin = new Usuario { UserName = email, Email = email, Nombre = "Administrador", EmailConfirmed = true };
+        var resultado = await userManager.CreateAsync(admin, password);
+        if (!resultado.Succeeded)
+            throw new InvalidOperationException("No se pudo crear el admin: " +
+                string.Join(", ", resultado.Errors.Select(e => e.Description)));
+
+        await userManager.AddToRoleAsync(admin, RolAdmin);
+    }
+
     /// Carga un contenedor de ejemplo si DataSeed:Enabled = true
     /// y la tabla está vacía.
-    /// </summary>
     public static async Task UseInitialDataSeedAsync(
         this IServiceProvider services,
         IConfiguration configuration)

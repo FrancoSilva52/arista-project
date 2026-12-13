@@ -12,6 +12,9 @@ public static class BusinessLayerExtensions
         services.AddScoped<IImagenService, ImagenService>();
         services.AddScoped<IConfiguracionService, ConfiguracionService>();
 
+        services.AddScoped<IJwtService, JwtService>();
+        services.AddScoped<IAuthService, AuthService>();
+
         return services;
     }
 }
