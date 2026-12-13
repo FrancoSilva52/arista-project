@@ -1,3 +1,4 @@
+
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!-- Capa de negocio (BL): servicios (reglas) y DTOs. Referencia hacia abajo: Datos y Common. -->
