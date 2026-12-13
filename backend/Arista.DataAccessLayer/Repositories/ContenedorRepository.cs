@@ -31,4 +31,10 @@ public class ContenedorRepository : IContenedorRepository
     {
         await _context.SaveChangesAsync();
     }
+
+    public async Task<bool> ExisteAsync(int id)
+    {
+        return await _context.Contenedores
+            .AnyAsync(c => c.Id == id && c.Activo);
+    }
 }

@@ -9,4 +9,6 @@ public interface IContenedorRepository
     Task AgregarAsync(Contenedor contenedor);
 
     Task GuardarCambiosAsync();
+
+    Task<bool> ExisteAsync(int id);
 }

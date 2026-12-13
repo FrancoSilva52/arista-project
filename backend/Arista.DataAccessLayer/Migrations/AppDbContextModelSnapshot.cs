@@ -22,6 +22,90 @@ namespace Arista.DataAccessLayer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Arista.DataAccessLayer.Models.Consulta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ContenedorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaEstimada")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LocalidadEntrega")
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("Medida")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Mensaje")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Modalidad")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("NotaInterna")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int?>("PlazoAlquilerMeses")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Responsable")
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("Telefono")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("TipoContenedorId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContenedorId");
+
+                    b.HasIndex("TipoContenedorId");
+
+                    b.HasIndex("Estado", "Fecha");
+
+                    b.ToTable("Consultas", (string)null);
+                });
+
             modelBuilder.Entity("Arista.DataAccessLayer.Models.Contenedor", b =>
                 {
                     b.Property<int>("Id")
@@ -191,6 +275,23 @@ namespace Arista.DataAccessLayer.Migrations
                             Id = 5,
                             Nombre = "Oficina / Habitable"
                         });
+                });
+
+            modelBuilder.Entity("Arista.DataAccessLayer.Models.Consulta", b =>
+                {
+                    b.HasOne("Arista.DataAccessLayer.Models.Contenedor", "Contenedor")
+                        .WithMany()
+                        .HasForeignKey("ContenedorId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Arista.DataAccessLayer.Models.TipoContenedor", "TipoContenedor")
+                        .WithMany()
+                        .HasForeignKey("TipoContenedorId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Contenedor");
+
+                    b.Navigation("TipoContenedor");
                 });
 
             modelBuilder.Entity("Arista.DataAccessLayer.Models.Contenedor", b =>
