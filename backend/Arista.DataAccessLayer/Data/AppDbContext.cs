@@ -1,3 +1,4 @@
+
 using Arista.DataAccessLayer.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,6 +11,7 @@ public class AppDbContext : DbContext
     public DbSet<Contenedor> Contenedores { get; set; }
     public DbSet<ImagenContenedor> ImagenesContenedor { get; set; }
     public DbSet<TipoContenedor> TiposContenedor { get; set; }
+    public DbSet<ConfiguracionSitio> ConfiguracionesSitio { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
