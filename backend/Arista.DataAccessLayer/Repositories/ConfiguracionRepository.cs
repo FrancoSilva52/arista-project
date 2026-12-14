@@ -20,4 +20,14 @@ public class ConfiguracionRepository : IConfiguracionRepository
             .AsNoTracking()
             .FirstOrDefaultAsync();
     }
+
+    public async Task<ConfiguracionSitio?> ObtenerParaEditarAsync()
+    {
+        return await _context.ConfiguracionesSitio.FirstOrDefaultAsync();
+    }
+
+    public async Task GuardarCambiosAsync()
+    {
+        await _context.SaveChangesAsync();
+    }
 }

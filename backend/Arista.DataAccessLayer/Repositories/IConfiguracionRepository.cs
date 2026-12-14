@@ -7,4 +7,8 @@ public interface IConfiguracionRepository
 {
     Task<ConfiguracionSitio?> ObtenerAsync();
 
+    Task<ConfiguracionSitio?> ObtenerParaEditarAsync();
+
+    Task GuardarCambiosAsync();
+
 }

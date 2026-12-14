@@ -35,4 +35,21 @@ public class ConfiguracionService : IConfiguracionService
           FechaModificacion = configuracion.FechaModificacion
         };
     }
+
+    public async Task ActualizarAsync(UpdateConfiguracionDto dto)
+    {
+        var c = await _configuracionRepository.ObtenerParaEditarAsync()
+            ?? throw new KeyNotFoundException("No existe la configuración del sitio");
+
+        c.WhatsApp = dto.WhatsAppNumero.Trim();
+        c.WhatsAppMensaje = dto.WhatsAppMensaje.Trim();
+        c.Email = Limpiar(dto.EmailContacto);
+        c.HorarioAtencion = Limpiar(dto.HorarioAtencion);
+        c.TiempoRespuesta = Limpiar(dto.TiempoRespuesta);
+        c.FechaModificacion = DateTime.UtcNow;
+
+        await _configuracionRepository.GuardarCambiosAsync();
+    }
+
+    private static string? Limpiar(string? texto) => string.IsNullOrWhiteSpace(texto) ? null : texto.Trim();
 }
