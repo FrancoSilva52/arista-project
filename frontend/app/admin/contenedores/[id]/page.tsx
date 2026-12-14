@@ -7,6 +7,7 @@ import { apiServer, ApiError } from '@/lib/api-server';
 import { conSesion } from '@/lib/admin';
 import { aValoresFormulario } from '@/lib/schemas/contenedor';
 import type { ContenedorDetalle, TipoContenedor } from '@/lib/types';
+import SubirImagenes from '@/components/admin/SubirImagenes';
 
 export default function EditarContenedorPage({ params }: PageProps<'/admin/contenedores/[id]'>) {
   return (
@@ -32,16 +33,22 @@ async function Edicion({ params }: { params: PageProps<'/admin/contenedores/[id]
   ]);
 
   return (
-    <>
-      <ContenedorForm
-        tipos={tipos}
-        accion={actualizarContenedor.bind(null, id)}
-        valoresIniciales={aValoresFormulario(contenedor)}
-        textoBoton="Guardar cambios"
-      />
-      <Suspense fallback={<p className="mt-12 text-sm text-neutro-oscuro">Cargando historial…</p>}>
-        <HistorialContenedor contenedorId={id} />
-      </Suspense>
-    </>
-  );
+  <>
+    <ContenedorForm
+      tipos={tipos}
+      accion={actualizarContenedor.bind(null, id)}
+      valoresIniciales={aValoresFormulario(contenedor)}
+      textoBoton="Guardar cambios"
+    />
+
+    <SubirImagenes
+      contenedorId={id}
+      imagenesIniciales={contenedor.imagenes}
+    />
+
+    <Suspense fallback={<p className="mt-12 text-sm text-neutro-oscuro">Cargando historial…</p>}>
+      <HistorialContenedor contenedorId={id} />
+    </Suspense>
+  </>
+);
 }
