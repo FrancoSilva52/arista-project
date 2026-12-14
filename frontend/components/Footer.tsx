@@ -1,10 +1,12 @@
 import Link from "next/link";
 import CurrentYear from "@/components/CurrentYear";
+import { obtenerConfiguracion } from "@/lib/configuracion";
 
 const footerLinkClass =
   "transition-colors hover:text-marca focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca";
 
-export default function FooterComponents() {
+export default async function FooterComponents() {
+  const config = await obtenerConfiguracion();
   return (
     <footer
       id="contacto"
@@ -51,17 +53,24 @@ export default function FooterComponents() {
             Contacto
           </h2>
           <ul className="mt-2 space-y-2 text-neutro-oscuro">
-            <li>
-              <a href="tel:+5491100000000" className={footerLinkClass}>
-                WhatsApp: +54 9 11 0000-0000
-              </a>
-            </li>
-            <li>
-              <a href="mailto:contacto@arista.example" className={footerLinkClass}>
-                contacto@arista.example
-              </a>
-            </li>
-          </ul>
+            {config && (
+             <li>
+               WhatsApp: <span className="font-medium">+{config.whatsAppNumero}</span>
+             </li>
+            )}
+
+            {config?.emailContacto && (
+             <li>{config.emailContacto}</li>
+            )}
+
+            {config?.horarioAtencion && (
+             <li>Atención: {config.horarioAtencion}</li>
+           )}
+
+           {config?.tiempoRespuesta && (
+             <li>{config.tiempoRespuesta}</li>
+           )}
+         </ul>
           <p className="mt-4 text-xs text-neutro-oscuro">
             © <CurrentYear /> Arista
           </p>

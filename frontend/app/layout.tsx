@@ -4,6 +4,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import FooterComponents from "@/components/Footer";
 import HeaderComponents from "@/components/Header";
 import "./globals.css";
+import { Suspense } from "react";
+import BotonWhatsAppFlotante from "@/components/BotonWhatsAppFlotante";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -36,7 +38,13 @@ export default function RootLayout({
         <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6">
           {children}
         </main>
-        <FooterComponents />
+        <Suspense fallback={null}>
+          <FooterComponents />
+        </Suspense>
+
+        <Suspense fallback={null}>
+          <BotonWhatsAppFlotante />
+        </Suspense>
       </body>
     </html>
   );
