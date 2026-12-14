@@ -61,3 +61,11 @@ export interface Movimiento {
   usuario: string;
   fecha: string;
 }
+
+export interface Configuracion {
+  whatsAppNumero: string;
+  whatsAppMensaje: string;
+  emailContacto: string | null;
+  horarioAtencion: string | null;
+  tiempoRespuesta: string | null;
+}
