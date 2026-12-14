@@ -21,16 +21,18 @@ public class ConfiguracionService : IConfiguracionService
 
         return new ConfiguracionDto
         {
-            Id = configuracion.Id,
-            NombreSitio = configuracion.NombreSitio,
-            Descripcion = configuracion.Descripcion,
-            Telefono = configuracion.Telefono,
-            WhatsApp = configuracion.WhatsApp,
-            Email = configuracion.Email,
-            Direccion = configuracion.Direccion,
-            HorarioAtencion = configuracion.HorarioAtencion,
-            LogoUrl = configuracion.LogoUrl,
-            FechaModificacion = configuracion.FechaModificacion
+         Id = configuracion.Id,
+          NombreSitio = configuracion.NombreSitio,
+          Descripcion = configuracion.Descripcion,
+          Telefono = configuracion.Telefono,
+          WhatsAppNumero = configuracion.WhatsApp,
+          WhatsAppMensaje = configuracion.WhatsAppMensaje,
+          EmailContacto = configuracion.Email,
+          Direccion = configuracion.Direccion,
+          HorarioAtencion = configuracion.HorarioAtencion,
+          TiempoRespuesta = configuracion.TiempoRespuesta,
+          LogoUrl = configuracion.LogoUrl,
+          FechaModificacion = configuracion.FechaModificacion
         };
     }
 }

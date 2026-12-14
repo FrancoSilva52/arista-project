@@ -2,6 +2,9 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { obtenerContenedor } from '@/lib/contenedores';
 import { MODALIDAD_TEXTO, preciosTexto } from '@/lib/formato';
+import BotonWhatsApp from '@/components/BotonWhatsApp';
+import { obtenerConfiguracion } from '@/lib/configuracion';
+import { mensajeContenedor } from '@/lib/whatsapp';
 
 export default function DetallePage({ params }: PageProps<'/contenedores/[slug]'>) {
   return (
@@ -13,7 +16,7 @@ export default function DetallePage({ params }: PageProps<'/contenedores/[slug]'
 
 async function Detalle({ params }: { params: PageProps<'/contenedores/[slug]'>['params'] }) {
   const { slug } = await params;
-  const c = await obtenerContenedor(slug);
+  const [c, config] = await Promise.all([obtenerContenedor(slug), obtenerConfiguracion()]);
 
   return (
     <article className="grid gap-8 md:grid-cols-2">
@@ -69,6 +72,15 @@ async function Detalle({ params }: { params: PageProps<'/contenedores/[slug]'>['
           >
             Solicitar cotización
           </Link>
+
+             {config?.whatsAppNumero &&
+                 c.disponibilidad !== 'Vendido' &&
+                 c.disponibilidad !== 'Alquilado' && (
+                   <BotonWhatsApp
+                      numero={config.whatsAppNumero}
+                      mensaje={mensajeContenedor(c.titulo, c.id, c.slug)}
+                 />
+            )}
         </div>
       </div>
     </article>

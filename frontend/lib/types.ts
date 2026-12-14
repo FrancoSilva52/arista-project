@@ -77,3 +77,18 @@ export interface Movimiento {
     usuario: string;
     fecha: string;
 }
+
+export interface Configuracion {
+  id: number;
+  nombreSitio: string;
+  descripcion: string | null;
+  telefono: string | null;
+  whatsAppNumero: string | null;
+  whatsAppMensaje: string | null;
+  emailContacto: string | null;
+  direccion: string | null;
+  horarioAtencion: string | null;
+  tiempoRespuesta: string | null;
+  logoUrl: string | null;
+  fechaModificacion: string;
+}
