@@ -7,7 +7,7 @@ import {
 } from "@/actions/auth";
 import estilos from "../estilos.module.css";
 
-export function FormularioInicioSesion() {
+export function FormularioInicioSesion({ volver = "" }: { volver?: string }) {
   const [estado, accionFormulario, pendiente] =
     useActionState<EstadoInicioSesion, FormData>(iniciarSesion, {});
 
@@ -34,11 +34,13 @@ export function FormularioInicioSesion() {
           aria-labelledby="titulo-login"
           className={estilos.formulario}
         >
+          <input type="hidden" name="volver" value={volver} />
           <label className={estilos.etiqueta}>
             Email
             <input
               autoComplete="username"
               className={estilos.campo}
+              defaultValue={estado.email}
               name="email"
               placeholder="admin@contenedores.test"
               required

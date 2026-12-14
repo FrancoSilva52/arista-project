@@ -8,7 +8,14 @@ const API_URL =
 const ERROR_CREDENCIALES = "Credenciales inválidas.";
 const ERROR_GENERAL = "No se pudo iniciar sesión. Probá de nuevo.";
 
-export type EstadoInicioSesion = { error?: string };
+export type EstadoInicioSesion = { error?: string; email?: string };
+
+function destinoSeguro(valor: FormDataEntryValue | null) {
+  const destino = typeof valor === "string" ? valor : "";
+  return destino.startsWith("/admin") && !destino.startsWith("//")
+    ? destino
+    : "/admin/contenedores";
+}
 
 type RespuestaInicioSesion = {
   token: string;
@@ -45,8 +52,10 @@ export async function iniciarSesion(
   const contrasena =
     typeof valorContrasena === "string" ? valorContrasena : "";
 
+  const destino = destinoSeguro(datosFormulario.get("volver"));
+
   if (!email || !contrasena) {
-    return { error: "Completá email y contraseña." };
+    return { error: "Completá email y contraseña.", email };
   }
 
   let respuesta: Response;
@@ -58,26 +67,26 @@ export async function iniciarSesion(
       cache: "no-store",
     });
   } catch {
-    return { error: "No se pudo conectar con el servidor." };
+    return { error: "No se pudo conectar con el servidor.", email };
   }
 
   if (respuesta.status === 401) {
-    return { error: ERROR_CREDENCIALES };
+    return { error: ERROR_CREDENCIALES, email };
   }
 
   if (!respuesta.ok) {
-    return { error: ERROR_GENERAL };
+    return { error: ERROR_GENERAL, email };
   }
 
   let cuerpo: unknown;
   try {
     cuerpo = await respuesta.json();
   } catch {
-    return { error: ERROR_GENERAL };
+    return { error: ERROR_GENERAL, email };
   }
 
   if (!esRespuestaInicioSesion(cuerpo)) {
-    return { error: ERROR_GENERAL };
+    return { error: ERROR_GENERAL, email };
   }
 
   (await cookies()).set("token", cuerpo.token, {
@@ -88,5 +97,5 @@ export async function iniciarSesion(
     expires: new Date(cuerpo.expiraEn),
   });
 
-  redirect("/admin/contenedores");
+  redirect(destino);
 }
