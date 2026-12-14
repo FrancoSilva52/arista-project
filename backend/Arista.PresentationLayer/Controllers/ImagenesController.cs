@@ -1,3 +1,4 @@
+using Arista.BusinessLayer.DTOs.Contenedores;
 using Arista.BusinessLayer.DTOs.Imagenes;
 using Arista.BusinessLayer.Services;
 using Arista.BusinessLayer.Services.Interfaces;
@@ -81,5 +82,26 @@ public class ImagenesController : ControllerBase
         {
             return NotFound(new { mensaje = ex.Message });
         }
+    }
+
+    [HttpPut("~/api/admin/contenedores/{contenedorId:int}/imagenes/{imagenId:int}/principal")]
+    public async Task<IActionResult> MarcarPrincipal(int contenedorId, int imagenId)
+    {
+        await _imagenService.MarcarPrincipalAsync(contenedorId, imagenId);
+        return NoContent();
+    }
+
+    [HttpPut("~/api/admin/contenedores/{contenedorId:int}/imagenes/orden")]
+    public async Task<IActionResult> Reordenar(int contenedorId, ReordenarImagenesDto dto)
+    {
+        await _imagenService.ReordenarAsync(contenedorId, dto.Ids);
+        return NoContent();
+    }
+
+    [HttpDelete("~/api/admin/contenedores/{contenedorId:int}/imagenes/{imagenId:int}")]
+    public async Task<IActionResult> Borrar(int contenedorId, int imagenId)
+    {
+        await _imagenService.BorrarAsync(contenedorId, imagenId);
+        return NoContent();
     }
 }

@@ -1,4 +1,4 @@
-﻿using Arista.BusinessLayer.DTOs.Contenedores;
+using Arista.BusinessLayer.DTOs.Contenedores;
 using Arista.BusinessLayer.Mappers;
 using Arista.BusinessLayer.Services.Interfaces;
 using Arista.DataAccessLayer.Models;
@@ -80,5 +80,39 @@ public class ImagenService : IImagenService
         }
 
         await _repository.GuardarCambiosAsync();
+    }
+
+    public async Task MarcarPrincipalAsync(int contenedorId, int imagenId)
+    {
+        var imagenes = await _repository.ListarPorContenedorAsync(contenedorId);
+        if (!imagenes.Any(i => i.Id == imagenId))
+            throw new KeyNotFoundException("La foto no existe en este contenedor");
+
+        foreach (var i in imagenes)
+            i.EsPrincipal = i.Id == imagenId;
+
+        await _repository.GuardarCambiosAsync();
+    }
+
+    public async Task ReordenarAsync(int contenedorId, List<int> ids)
+    {
+        var imagenes = await _repository.ListarPorContenedorAsync(contenedorId);
+
+        var actuales = imagenes.Select(i => i.Id).OrderBy(x => x);
+        if (!actuales.SequenceEqual(ids.OrderBy(x => x)))
+            throw new ArgumentException("La lista no coincide con las fotos del contenedor");
+
+        for (var posicion = 0; posicion < ids.Count; posicion++)
+            imagenes.First(i => i.Id == ids[posicion]).Orden = posicion;
+
+        await _repository.GuardarCambiosAsync();
+    }
+
+    public async Task BorrarAsync(int contenedorId, int imagenId)
+    {
+        _ = await _repository.ObtenerAsync(contenedorId, imagenId)
+            ?? throw new KeyNotFoundException("La foto no existe en este contenedor");
+
+        await EliminarAsync(imagenId);
     }
 }

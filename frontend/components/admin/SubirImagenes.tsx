@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { subirImagenes } from '@/actions/subirImagenes';
+import GestionImagenes from '@/components/admin/GestionImagenes';
 import type { Imagen } from '@/lib/types';
 
 type Props = {
@@ -16,7 +17,6 @@ export default function SubirImagenes({
 }: Props) {
   const router = useRouter();
 
-  const [imagenes, setImagenes] = useState(imagenesIniciales);
   const [archivos, setArchivos] = useState<File[]>([]);
   const [error, setError] = useState<string>();
   const [cargando, setCargando] = useState(false);
@@ -40,7 +40,6 @@ export default function SubirImagenes({
         return;
       }
 
-      setImagenes((actuales) => [...actuales, ...resultado.imagenes]);
       setArchivos([]);
       router.refresh();
     } catch {
@@ -56,28 +55,7 @@ export default function SubirImagenes({
         Imágenes del contenedor
       </h2>
 
-      {imagenes.length > 0 ? (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {imagenes.map((imagen) => (
-            <div key={imagen.id} className="relative">
-              <img
-                src={imagen.url}
-                alt="Imagen del contenedor"
-                className="h-32 w-full rounded-md border border-neutro object-cover"
-              />
-              {imagen.esPrincipal && (
-                <span className="absolute bottom-2 left-2 rounded bg-marca px-2 py-1 text-xs text-fondo">
-                  Principal
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
-      ) : (
-        <p className="text-sm text-neutro-oscuro">
-          Este contenedor todavía no tiene imágenes.
-        </p>
-      )}
+      <GestionImagenes contenedorId={contenedorId} imagenes={imagenesIniciales} />
 
       <form onSubmit={manejarSubida} className="grid gap-3">
         <label className="grid gap-2 text-sm font-medium text-tinta">

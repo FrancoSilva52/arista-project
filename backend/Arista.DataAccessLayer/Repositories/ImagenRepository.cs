@@ -1,4 +1,4 @@
-﻿using Arista.DataAccessLayer.Data;
+using Arista.DataAccessLayer.Data;
 using Arista.DataAccessLayer.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -25,6 +25,12 @@ public class ImagenRepository : IImagenRepository
     {
         return await _context.ImagenesContenedor
             .FirstOrDefaultAsync(i => i.Id == id);
+    }
+
+    public async Task<ImagenContenedor?> ObtenerAsync(int contenedorId, int imagenId)
+    {
+        return await _context.ImagenesContenedor
+            .FirstOrDefaultAsync(i => i.Id == imagenId && i.ContenedorId == contenedorId);
     }
 
     public async Task AgregarAsync(ImagenContenedor imagen)
