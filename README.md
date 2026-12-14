@@ -8,7 +8,7 @@ Catálogo web para vender y alquilar contenedores marítimos. Los visitantes ven
 
 - **App publicada:** <https://arista-project-tau.vercel.app>
 - **Repositorio:** <https://github.com/FrancoSilva52/arista-project>
-- **API:** publicada en MonsterASP (la usa la app; la URL está en las variables de Vercel)
+- **API:** <https://arista.runasp.net> (Swagger: <https://arista.runasp.net/swagger>)
 
 ## Integrantes
 
