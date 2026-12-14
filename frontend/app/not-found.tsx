@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function NotFound() {
+export default function PaginaNoEncontrada() {
   return (
     <section className="flex flex-1 flex-col items-center justify-center py-16 text-center">
       <p className="text-sm font-semibold uppercase tracking-[0.16em] text-alerta">

@@ -24,7 +24,20 @@ public class AuthService : IAuthService
     {
         var usuario = await _userManager.FindByEmailAsync(dto.Email);
 
-        if (usuario is null || !await _userManager.CheckPasswordAsync(usuario, dto.Password)) return null;
+        if (usuario is null || await _userManager.IsLockedOutAsync(usuario)) return null;
+
+        if (!await _userManager.CheckPasswordAsync(usuario, dto.Password))
+        {
+            var registroIntento = await _userManager.AccessFailedAsync(usuario);
+            if (!registroIntento.Succeeded)
+                throw new InvalidOperationException("No se pudo registrar el intento de inicio de sesión.");
+
+            return null;
+        }
+
+        var reinicioIntentos = await _userManager.ResetAccessFailedCountAsync(usuario);
+        if (!reinicioIntentos.Succeeded)
+            throw new InvalidOperationException("No se pudo restablecer el contador de intentos.");
 
         var roles = await _userManager.GetRolesAsync(usuario);
         var (token, expira) = _jwtService.GenerarToken(usuario, roles);
