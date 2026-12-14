@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { obtenerContenedor } from '@/lib/contenedores';
 import { MODALIDAD_TEXTO, preciosTexto } from '@/lib/formato';
 import BotonWhatsApp from '@/components/BotonWhatsApp';
+import Galeria from '@/components/Galeria';
 import { obtenerConfiguracion } from '@/lib/configuracion';
 import { mensajeContenedor } from '@/lib/whatsapp';
 
@@ -20,13 +21,8 @@ async function Detalle({ params }: { params: PageProps<'/contenedores/[slug]'>['
 
   return (
     <article className="grid gap-8 md:grid-cols-2">
-      <div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={c.imagenPrincipalUrl ?? '/contenedor-generico.svg'}
-          alt={c.titulo}
-          className="w-full rounded-lg bg-superficie"
-        />
+      <div className="min-w-0">
+        <Galeria imagenes={c.imagenes} titulo={c.titulo} />
       </div>
 
       <div>

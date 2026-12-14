@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ContenedorListado } from '@/lib/types';
 import { MODALIDAD_TEXTO, preciosTexto } from '@/lib/formato';
@@ -9,8 +10,13 @@ export default function ContenedorCard({ c }: { c: ContenedorListado }) {
       className="group overflow-hidden rounded-lg border border-superficie bg-fondo shadow-sm transition hover:shadow-md"
     >
       <div className="relative aspect-[4/3] bg-superficie">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={c.imagenPrincipalUrl ?? '/contenedor-generico.svg'} alt={c.titulo} className="h-full w-full object-cover" />
+        <Image
+          src={c.imagenPrincipalUrl ?? '/contenedor-generico.svg'}
+          alt={c.titulo}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover"
+        />
         {c.disponibilidad === 'Reservado' && (
           <span className="absolute left-2 top-2 rounded bg-acento px-2 py-1 text-xs font-semibold text-tinta">Reservado</span>
         )}
