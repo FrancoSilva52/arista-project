@@ -32,10 +32,9 @@ public static class DataAccessLayerExtensions
             options.Password.RequiredLength = requiredPasswordLength;
             options.Password.RequireNonAlphanumeric = requireNonAlphanumeric;
             options.Lockout.AllowedForNewUsers = true;
-        })
+            })
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<AppDbContext>();
-
         // Repositorios
         services.AddScoped<IContenedorRepository, ContenedorRepository>();
         services.AddScoped<IImagenRepository, ImagenRepository>();

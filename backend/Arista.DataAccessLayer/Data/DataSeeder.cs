@@ -12,32 +12,69 @@ public static class DataSeeder
 {
     public const string RolAdmin = "Admin";
 
-    public static async Task SeedAdminAsync(this IServiceProvider services, IConfiguration configuration)
+    public static async Task SeedAdminAsync(
+        this IServiceProvider services,
+        IConfiguration configuration)
     {
         var email = configuration["Admin:Email"];
         var password = configuration["Admin:Password"];
-        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password)) return;
+
+        if (string.IsNullOrWhiteSpace(email) ||
+            string.IsNullOrWhiteSpace(password))
+            return;
 
         using var scope = services.CreateScope();
-        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<Usuario>>();
+
+        var roleManager = scope.ServiceProvider
+            .GetRequiredService<RoleManager<IdentityRole>>();
+
+        var userManager = scope.ServiceProvider
+            .GetRequiredService<UserManager<Usuario>>();
 
         if (!await roleManager.RoleExistsAsync(RolAdmin))
-            await roleManager.CreateAsync(new IdentityRole(RolAdmin));
+        {
+            var crearRolResultado =
+                await roleManager.CreateAsync(new IdentityRole(RolAdmin));
 
-        if (await userManager.FindByEmailAsync(email) is not null) return;
+            if (!crearRolResultado.Succeeded)
+                throw new InvalidOperationException(
+                    "No se pudo crear el rol Admin: " +
+                    string.Join(", ", crearRolResultado.Errors.Select(e => e.Description)));
+        }
 
-        var admin = new Usuario { UserName = email, Email = email, Nombre = "Administrador", EmailConfirmed = true };
-        var resultado = await userManager.CreateAsync(admin, password);
-        if (!resultado.Succeeded)
-            throw new InvalidOperationException("No se pudo crear el admin: " +
-                string.Join(", ", resultado.Errors.Select(e => e.Description)));
+        var admin = await userManager.FindByEmailAsync(email);
 
-        await userManager.AddToRoleAsync(admin, RolAdmin);
+        if (admin is null)
+        {
+            admin = new Usuario
+            {
+                UserName = email,
+                Email = email,
+                Nombre = "Administrador",
+                EmailConfirmed = true
+            };
+
+            var crearResultado =
+                await userManager.CreateAsync(admin, password);
+
+            if (!crearResultado.Succeeded)
+                throw new InvalidOperationException(
+                    "No se pudo crear el admin: " +
+                    string.Join(", ", crearResultado.Errors.Select(e => e.Description)));
+        }
+
+        if (!await userManager.IsInRoleAsync(admin, RolAdmin))
+        {
+            var asignarRolResultado =
+                await userManager.AddToRoleAsync(admin, RolAdmin);
+
+            if (!asignarRolResultado.Succeeded)
+                throw new InvalidOperationException(
+                    "No se pudo asignar el rol Admin: " +
+                    string.Join(", ", asignarRolResultado.Errors.Select(e => e.Description)));
+        }
     }
 
-    /// Carga un contenedor de ejemplo si DataSeed:Enabled = true
-    /// y la tabla está vacía.
     public static async Task UseInitialDataSeedAsync(
         this IServiceProvider services,
         IConfiguration configuration)

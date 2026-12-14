@@ -1,13 +1,17 @@
-import { apiServer } from './api-server';
 import type { Configuracion } from './types';
 
-/**
- * Lee la configuración del sitio.
- * Si la API no responde, devuelve null y el sitio sigue andando sin botón.
- */
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5080/api';
+
 export async function obtenerConfiguracion(): Promise<Configuracion | null> {
   try {
-    return await apiServer<Configuracion>('/configuracion');
+    const respuesta = await fetch(`${API_URL}/configuracion`, {
+      next: { revalidate: 60 },
+    });
+
+    if (!respuesta.ok) return null;
+
+    return (await respuesta.json()) as Configuracion;
   } catch {
     return null;
   }
