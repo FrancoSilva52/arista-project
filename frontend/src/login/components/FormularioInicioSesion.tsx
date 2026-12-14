@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import {
   iniciarSesion,
@@ -15,6 +16,14 @@ export function FormularioInicioSesion({ volver = "" }: { volver?: string }) {
     <section className={estilos.pantalla}>
       <div className={estilos.tarjeta}>
         <div aria-hidden="true" className={estilos.acento} />
+        <Link
+          aria-label="Volver a la página principal"
+          className={estilos.volver}
+          href="/"
+        >
+          <span aria-hidden="true">‹</span>
+          Volver
+        </Link>
         <div className={estilos.encabezado}>
           <div aria-hidden="true" className={estilos.marca}>
             A

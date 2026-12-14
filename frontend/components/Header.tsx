@@ -23,8 +23,10 @@ export default function Header() {
                 >
                     <span
                         aria-hidden="true"
-                        className="size-8 rounded border border-white/50"
-                    />
+                        className="grid size-8 place-items-center rounded-lg border border-white/50 bg-marca text-sm font-extrabold text-acento"
+                    >
+                        A
+                    </span>
                     <span>
                         Arista<span className="text-acento">.</span>
                     </span>

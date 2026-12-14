@@ -26,6 +26,33 @@
   background: var(--color-acento);
 }
 
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-marca);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.volver span {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.volver:hover {
+  color: var(--color-marca-oscuro);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.volver:focus-visible {
+  border-radius: 0.25rem;
+  outline: 3px solid var(--color-acento-oscuro);
+  outline-offset: 3px;
+}
+
 .encabezado {
   display: flex;
   flex-direction: column;
