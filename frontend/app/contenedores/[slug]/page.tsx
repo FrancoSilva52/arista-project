@@ -73,9 +73,14 @@ async function Detalle({ params }: { params: PageProps<'/contenedores/[slug]'>['
             Solicitar cotización
           </Link>
 
-          {config && c.disponibilidad !== 'Vendido' && c.disponibilidad !== 'Alquilado' && (
-            <BotonWhatsApp numero={config.whatsAppNumero} mensaje={mensajeContenedor(c.titulo, c.id, c.slug)} />
-          )}
+             {config?.whatsAppNumero &&
+                 c.disponibilidad !== 'Vendido' &&
+                 c.disponibilidad !== 'Alquilado' && (
+                   <BotonWhatsApp
+                      numero={config.whatsAppNumero}
+                      mensaje={mensajeContenedor(c.titulo, c.id, c.slug)}
+                 />
+            )}
         </div>
       </div>
     </article>

@@ -63,9 +63,16 @@ export interface Movimiento {
 }
 
 export interface Configuracion {
-  whatsAppNumero: string;
-  whatsAppMensaje: string;
+  id: number;
+  nombreSitio: string;
+  descripcion: string | null;
+  telefono: string | null;
+  whatsAppNumero: string | null;
+  whatsAppMensaje: string | null;
   emailContacto: string | null;
+  direccion: string | null;
   horarioAtencion: string | null;
   tiempoRespuesta: string | null;
+  logoUrl: string | null;
+  fechaModificacion: string;
 }

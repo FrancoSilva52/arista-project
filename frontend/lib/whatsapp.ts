@@ -7,5 +7,7 @@ export function linkWhatsApp(numero: string, mensaje: string) {
 /** Mensaje para un contenedor puntual. */
 export function mensajeContenedor(titulo: string, id: number, slug: string) {
   const sitio = process.env.NEXT_PUBLIC_SITE_URL ?? '';
-  return `Hola, me interesa el contenedor "${titulo}" (${sitio}/contenedores/${id}-${slug}).`;
+  const link = `${sitio}/contenedores/${id}-${slug}`;
+
+  return `Hola, me interesa el contenedor *${titulo}* (${link}).`;
 }

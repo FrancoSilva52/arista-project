@@ -53,11 +53,11 @@ export default async function FooterComponents() {
             Contacto
           </h2>
           <ul className="mt-2 space-y-2 text-neutro-oscuro">
-            {config && (
+            {config?.whatsAppNumero && (
              <li>
-               WhatsApp: <span className="font-medium">+{config.whatsAppNumero}</span>
+                WhatsApp: <span className="font-medium">+{config.whatsAppNumero}</span>
              </li>
-            )}
+           )}
 
             {config?.emailContacto && (
              <li>{config.emailContacto}</li>
@@ -65,12 +65,12 @@ export default async function FooterComponents() {
 
             {config?.horarioAtencion && (
              <li>Atención: {config.horarioAtencion}</li>
-           )}
+            )}
 
-           {config?.tiempoRespuesta && (
-             <li>{config.tiempoRespuesta}</li>
-           )}
-         </ul>
+            {config?.tiempoRespuesta && (
+              <li>{config.tiempoRespuesta}</li>
+            )}
+          </ul>
           <p className="mt-4 text-xs text-neutro-oscuro">
             © <CurrentYear /> Arista
           </p>

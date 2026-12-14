@@ -26,6 +26,12 @@ public class ConfiguracionSitioConfiguration : IEntityTypeConfiguration<Configur
         builder.Property(c => c.WhatsApp)
             .HasMaxLength(30);
 
+         builder.Property(c => c.WhatsAppMensaje)
+            .HasMaxLength(500);
+
+         builder.Property(c => c.TiempoRespuesta)
+            .HasMaxLength(250);
+
         builder.Property(c => c.Email)
             .HasMaxLength(150);
 

@@ -5,11 +5,14 @@ import { linkWhatsApp } from '@/lib/whatsapp';
 /** Botón redondo abajo a la derecha, en todo el sitio. Usa el mensaje general de la configuración. */
 export default async function BotonWhatsAppFlotante() {
   const config = await obtenerConfiguracion();
-  if (!config) return null;
+  if (!config?.whatsAppNumero) return null;
 
   return (
     <a
-      href={linkWhatsApp(config.whatsAppNumero, config.whatsAppMensaje)}
+      href={linkWhatsApp(
+         config.whatsAppNumero,
+         config.whatsAppMensaje ?? 'Hola, quisiera realizar una consulta sobre los containers.'
+       )}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escribinos por WhatsApp"

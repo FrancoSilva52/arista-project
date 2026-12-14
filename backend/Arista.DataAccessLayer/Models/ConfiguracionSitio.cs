@@ -13,6 +13,10 @@ public class ConfiguracionSitio
 
     public string? WhatsApp { get; set; }
 
+    public string? WhatsAppMensaje { get; set; }
+
+    public string? TiempoRespuesta { get; set; }
+
     public string? Email { get; set; }
 
     public string? Direccion { get; set; }
