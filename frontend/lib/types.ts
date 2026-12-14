@@ -1,4 +1,5 @@
 
+
 export type Disponibilidad = 'Disponible' | 'Reservado' | 'Alquilado' | 'Vendido';
 export type Modalidad = 'Venta' | 'Alquiler' | 'Ambas';
 export type Moneda = 'USD' | 'ARS';
@@ -66,3 +67,13 @@ export type SolicitudState = {
     error?: string;
     errores?: Record<string, string[] | undefined>;
 };
+
+// Tipo utilizado para el historial de cambios del contenedor.
+export interface Movimiento {
+    id: number;
+    disponibilidadAnterior: Disponibilidad | null;
+    disponibilidadNueva: Disponibilidad;
+    comentario: string | null;
+    usuario: string;
+    fecha: string;
+}

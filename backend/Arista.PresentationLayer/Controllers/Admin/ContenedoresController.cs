@@ -8,10 +8,12 @@ namespace Arista.PresentationLayer.Controllers.Admin;
 public class ContenedoresController : AdminControllerBase
 {
     private readonly IContenedorService _service;
+    private readonly IMovimientoService _movimientoService;
 
-    public ContenedoresController(IContenedorService service)
+    public ContenedoresController(IContenedorService service, IMovimientoService movimientoService)
     {
         _service = service;
+        _movimientoService = movimientoService;
     }
 
     [HttpGet]
@@ -25,6 +27,12 @@ public class ContenedoresController : AdminControllerBase
     public async Task<ActionResult<ContenedorDetalleDto>> Obtener(int id)
     {
         return Ok(await _service.ObtenerAsync(id));
+    }
+
+    [HttpGet("{id:int}/movimientos")]
+    public async Task<ActionResult<List<MovimientoDto>>> Movimientos(int id)
+    {
+        return Ok(await _movimientoService.ListarPorContenedorAsync(id));
     }
 
     [HttpPost]

@@ -13,6 +13,7 @@ public static class BusinessLayerExtensions
     {
         services.AddScoped<ITipoContenedorService, TipoContenedorService>();
         services.AddScoped<IContenedorService, ContenedorService>();
+        services.AddScoped<IMovimientoService, MovimientoService>();
         services.AddScoped<IImagenService, ImagenService>();
         services.AddScoped<IConsultaService, ConsultaService>();
 
