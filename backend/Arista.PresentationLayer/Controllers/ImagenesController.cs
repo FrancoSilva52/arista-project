@@ -1,18 +1,25 @@
 using Arista.BusinessLayer.DTOs.Imagenes;
+using Arista.BusinessLayer.Services;
 using Arista.BusinessLayer.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Arista.Presentation.Controllers;
 
+[Authorize(Roles = "Admin")]
 [ApiController]
 [Route("api/[controller]")]
 public class ImagenesController : ControllerBase
 {
     private readonly IImageStorageService _imageStorageService;
+    private readonly IImagenService _imagenService;
 
-    public ImagenesController(IImageStorageService imageStorageService)
+    public ImagenesController(
+        IImageStorageService imageStorageService,
+        IImagenService imagenService)
     {
         _imageStorageService = imageStorageService;
+        _imagenService = imagenService;
     }
 
     [HttpPost("subir")]
@@ -38,14 +45,41 @@ public class ImagenesController : ControllerBase
         return Ok(resultado);
     }
 
-    [HttpDelete("eliminar")]
-    public async Task<IActionResult> EliminarImagen([FromQuery] string publicId)
+    [HttpPost("contenedor/{contenedorId}")]
+    public async Task<IActionResult> RegistrarImagen(
+        int contenedorId,
+        [FromBody] RegistrarImagenDto dto)
     {
-        if (string.IsNullOrWhiteSpace(publicId))
-            return BadRequest("Debe proporcionar el PublicId.");
+        try
+        {
+            var resultado = await _imagenService.AgregarAsync(
+                contenedorId,
+                dto.Url,
+                dto.PublicId);
 
-        await _imageStorageService.EliminarImagenAsync(publicId);
+            return Ok(resultado);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { mensaje = ex.Message });
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { mensaje = ex.Message });
+        }
+    }
 
-        return Ok(new { mensaje = "Imagen eliminada correctamente." });
+    [HttpDelete("eliminar")]
+    public async Task<IActionResult> EliminarImagen([FromQuery] int id)
+    {
+        try
+        {
+            await _imagenService.EliminarAsync(id);
+            return Ok(new { mensaje = "Imagen eliminada correctamente." });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { mensaje = ex.Message });
+        }
     }
 }

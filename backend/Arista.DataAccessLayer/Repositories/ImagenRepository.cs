@@ -20,4 +20,26 @@ public class ImagenRepository : IImagenRepository
             .OrderBy(i => i.Orden)
             .ToListAsync();
     }
+
+    public async Task<ImagenContenedor?> ObtenerPorIdAsync(int id)
+    {
+        return await _context.ImagenesContenedor
+            .FirstOrDefaultAsync(i => i.Id == id);
+    }
+
+    public async Task AgregarAsync(ImagenContenedor imagen)
+    {
+        await _context.ImagenesContenedor.AddAsync(imagen);
+        await _context.SaveChangesAsync();
+    }
+
+    public void Eliminar(ImagenContenedor imagen)
+    {
+        _context.ImagenesContenedor.Remove(imagen);
+    }
+
+    public async Task GuardarCambiosAsync()
+    {
+        await _context.SaveChangesAsync();
+    }
 }

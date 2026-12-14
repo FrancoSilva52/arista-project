@@ -14,14 +14,14 @@ public static class ContenedorMapper
         _ => "Otra"
     };
 
-    public static ImagenDto ToDto(ImagenContenedor i) => new()
+     public static ImagenDto ToDto(ImagenContenedor i) => new()
     {
         Id = i.Id,
         Url = i.Url,
+        PublicId = i.PublicId,
         Orden = i.Orden,
         EsPrincipal = i.EsPrincipal
     };
-
     public static ContenedorListadoDto ToListadoDto(Contenedor c) =>
         Llenar(new ContenedorListadoDto(), c);
 

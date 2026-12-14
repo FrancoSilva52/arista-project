@@ -35,6 +35,7 @@ export interface ContenedorListado {
 export interface Imagen {
     id: number;
     url: string;
+    publicId: string;
     orden: number;
     esPrincipal: boolean;
 }

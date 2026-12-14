@@ -5,4 +5,6 @@ namespace Arista.BusinessLayer.Services;
 public interface IImagenService
 {
     Task<List<ImagenDto>> ListarPorContenedorAsync(int contenedorId);
+    Task<ImagenDto> AgregarAsync(int contenedorId, string url, string publicId);
+    Task EliminarAsync(int imagenId);
 }

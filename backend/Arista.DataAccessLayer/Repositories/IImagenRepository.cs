@@ -5,4 +5,8 @@ namespace Arista.DataAccessLayer.Repositories;
 public interface IImagenRepository
 {
     Task<List<ImagenContenedor>> ListarPorContenedorAsync(int contenedorId);
+    Task<ImagenContenedor?> ObtenerPorIdAsync(int id);
+    Task AgregarAsync(ImagenContenedor imagen);
+    void Eliminar(ImagenContenedor imagen);
+    Task GuardarCambiosAsync();
 }
