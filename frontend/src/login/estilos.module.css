@@ -1,0 +1,165 @@
+.pantalla {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 3rem 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(255 225 86 / 20%), transparent 48%),
+    linear-gradient(145deg, #f8fafc, var(--color-fondo) 58%);
+}
+
+.tarjeta {
+  position: relative;
+  width: min(100%, 28rem);
+  overflow: hidden;
+  border: 1px solid var(--color-superficie);
+  border-radius: 1rem;
+  background: var(--color-fondo);
+  padding: 2.5rem;
+  box-shadow: 0 1.5rem 4rem rgb(30 58 95 / 12%);
+}
+
+.acento {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.35rem;
+  background: var(--color-acento);
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.marca {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 0.85rem;
+  background: var(--color-marca);
+  color: var(--color-acento);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.nombreMarca {
+  margin-top: 0.8rem;
+  color: var(--color-marca);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.nombreMarca span {
+  color: var(--color-alerta);
+}
+
+.encabezado h1 {
+  margin-top: 1.25rem;
+  color: var(--color-marca);
+  font-size: 1.65rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.descripcion {
+  margin-top: 0.5rem;
+  color: var(--color-neutro-oscuro);
+  font-size: 0.95rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 2rem;
+}
+
+.etiqueta {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--color-tinta);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.campo {
+  width: 100%;
+  border: 1px solid var(--color-superficie);
+  border-radius: 0.55rem;
+  background: var(--color-fondo);
+  padding: 0.8rem 0.9rem;
+  color: var(--color-tinta);
+  font-size: 1rem;
+  font-weight: 400;
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.campo::placeholder {
+  color: var(--color-neutro-oscuro);
+  opacity: 0.75;
+}
+
+.campo:focus-visible {
+  border-color: var(--color-marca-claro);
+  box-shadow: 0 0 0 3px rgb(30 58 95 / 14%);
+}
+
+.error {
+  border-radius: 0.5rem;
+  background: rgb(219 58 52 / 8%);
+  padding: 0.7rem 0.8rem;
+  color: var(--color-alerta-oscuro);
+  font-size: 0.9rem;
+}
+
+.boton {
+  width: 100%;
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--color-marca);
+  padding: 0.9rem 1rem;
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease,
+    opacity 150ms ease;
+}
+
+.boton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--color-marca-oscuro);
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--color-acento-oscuro);
+  outline-offset: 3px;
+}
+
+.boton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.nota {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--color-superficie);
+  padding-top: 1rem;
+  color: var(--color-neutro-oscuro);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 35rem) {
+  .tarjeta {
+    padding: 2rem 1.5rem;
+  }
+}

@@ -17,10 +17,21 @@ public static class DataAccessLayerExtensions
         services.AddDbContext<AppDbContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
 
+        var requiredPasswordLength =
+            int.TryParse(configuration["Identity:Password:RequiredLength"], out var configuredLength)
+                && configuredLength > 0
+                ? configuredLength
+                : 8;
+        var requireNonAlphanumeric =
+            !bool.TryParse(configuration["Identity:Password:RequireNonAlphanumeric"], out var configuredRequirement)
+                || configuredRequirement;
+
         services.AddIdentityCore<Usuario>(options =>
         {
             options.User.RequireUniqueEmail = true;
-            options.Password.RequiredLength = 8;
+            options.Password.RequiredLength = requiredPasswordLength;
+            options.Password.RequireNonAlphanumeric = requireNonAlphanumeric;
+            options.Lockout.AllowedForNewUsers = true;
         })
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<AppDbContext>();
