@@ -8,11 +8,11 @@ export const metadata: Metadata = { title: 'Solicitud enviada', robots: { index:
 export default function EnviadaPage({ searchParams }: PageProps<'/solicitud-enviada'>) {
     return (
         <section className="mx-auto max-w-lg text-center">
-            <h1 className="mb-4 text-3xl font-bold">¡Gracias! Recibimos tu solicitud</h1>
+            <h1 className="mb-4 text-3xl font-bold text-marca">¡Gracias! Recibimos tu solicitud</h1>
             <Suspense fallback={null}>
                 <Detalle searchParams={searchParams} />
             </Suspense>
-            <Link href="/contenedores" className="mt-8 inline-block rounded border px-6 py-3">Volver al catálogo</Link>
+            <Link href="/contenedores" className="mt-8 inline-block rounded-md border border-marca px-6 py-3 font-semibold text-marca transition-colors hover:bg-marca hover:text-fondo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Volver al catálogo</Link>
         </section>
     );
 }
@@ -30,7 +30,7 @@ async function Detalle({ searchParams }: { searchParams: PageProps<'/solicitud-e
                     Tu número de solicitud es <strong className="text-marca">{numero}</strong>. Guardalo para hacer el seguimiento.
                 </p>
             )}
-            <p className="mt-2 text-gray-600">{config?.tiempoRespuesta ?? 'Te vamos a contactar a la brevedad.'}</p>
+            <p className="mt-2 text-neutro-oscuro">{config?.tiempoRespuesta ?? 'Te vamos a contactar a la brevedad.'}</p>
         </>
     );
 }

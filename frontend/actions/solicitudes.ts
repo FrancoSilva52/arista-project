@@ -7,16 +7,22 @@ import { aPayloadSolicitud, solicitudSchema } from '@/lib/schemas/solicitud';
 import type { ConsultaCreada, SolicitudState } from '@/lib/types';
 
 export async function enviarSolicitud(
-    _prev: SolicitudState,
+    prev: SolicitudState,
     formData: FormData
 ): Promise<SolicitudState> {
     const datos = Object.fromEntries(formData);
+    const envios = (prev.envios ?? 0) + 1;
+    const valores = Object.fromEntries(
+        [...formData].filter(([, v]) => typeof v === 'string') as [string, string][]
+    );
 
     const r = solicitudSchema.safeParse(datos);
 
     if (!r.success) {
         return {
             errores: z.flattenError(r.error).fieldErrors,
+            valores,
+            envios,
         };
     }
 
@@ -32,6 +38,8 @@ export async function enviarSolicitud(
             error: e instanceof ApiError
                 ? e.message
                 : 'No pudimos enviar tu solicitud. Probá de nuevo o escribinos por WhatsApp.',
+            valores,
+            envios,
         };
     }
 

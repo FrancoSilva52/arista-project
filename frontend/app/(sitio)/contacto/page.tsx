@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'Contacto' };
 export default function ContactoPage() {
     return (
         <section>
-            <h1 className="mb-6 text-3xl font-bold">Contacto</h1>
+            <h1 className="mb-6 text-3xl font-bold text-marca">Contacto</h1>
             <Suspense fallback={<p>Cargando…</p>}>
                 <Contenido />
             </Suspense>

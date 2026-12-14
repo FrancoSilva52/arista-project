@@ -74,6 +74,8 @@ export interface ConsultaCreada {
 export type SolicitudState = {
   error?: string;
   errores?: Record<string, string[] | undefined>;
+  valores?: Record<string, string>;
+  envios?: number;
 };
 
 export interface Configuracion {
