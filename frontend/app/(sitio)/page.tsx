@@ -1,5 +1,5 @@
 import { HomeComponent } from "@/src/home";
 
-export default function Home() {
+export default function PaginaInicio() {
   return <HomeComponent />;
 }
