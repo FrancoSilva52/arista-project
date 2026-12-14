@@ -15,7 +15,7 @@ export default function Header() {
         <header className="shrink-0 bg-marca text-white">
             <nav
                 aria-label="Navegación principal"
-                className="flex w-full flex-wrap items-center justify-between gap-4 px-[5%] py-3"
+                className="flex w-full flex-col items-center gap-3 px-2 py-3 sm:flex-row sm:justify-between sm:gap-4 sm:px-[5%]"
             >
                 <Link
                     href="/"
@@ -32,9 +32,9 @@ export default function Header() {
                     </span>
                 </Link>
 
-                <div className="flex flex-wrap items-center justify-end gap-2 text-sm font-medium sm:gap-3">
+                <div className="flex w-full flex-nowrap items-center justify-center gap-0.5 text-xs font-medium sm:w-auto sm:justify-end sm:gap-3 sm:text-sm">
                     <details className="group relative" data-header-menu>
-                        <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md px-3 py-2 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento [&::-webkit-details-marker]:hidden">
+                        <summary className="flex cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-2 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento sm:gap-2 sm:px-3 [&::-webkit-details-marker]:hidden">
                             Catálogo
                             <svg
                                 aria-hidden="true"
@@ -70,13 +70,13 @@ export default function Header() {
 
                     <Link
                         href="/cotizar"
-                        className="rounded-md px-3 py-2 transition-colors hover:bg-white/10"
+                        className="whitespace-nowrap rounded-md px-1.5 py-2 transition-colors hover:bg-white/10 sm:px-3"
                     >
                         Cotizar
                     </Link>
 
                     <details className="group relative" data-header-menu>
-                        <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md px-3 py-2 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento [&::-webkit-details-marker]:hidden">
+                        <summary className="flex cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-2 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento sm:gap-2 sm:px-3 [&::-webkit-details-marker]:hidden">
                             Información
                             <svg
                                 aria-hidden="true"
@@ -100,10 +100,10 @@ export default function Header() {
                         </ul>
                     </details>
 
-                    <details className="group relative" data-header-menu>
+                    <details className="group relative shrink-0" data-header-menu>
                         <summary
                             aria-label="Menú de perfil"
-                            className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/50 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento [&::-webkit-details-marker]:hidden"
+                            className="flex size-9 cursor-pointer list-none items-center justify-center rounded-full border border-white/50 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento sm:size-10 [&::-webkit-details-marker]:hidden"
                         >
                             <svg
                                 aria-hidden="true"
