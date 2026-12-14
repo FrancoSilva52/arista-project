@@ -1,9 +1,6 @@
-
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Suspense } from "react";
-import BotonWhatsAppFlotante from "@/components/BotonWhatsAppFlotante";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -32,13 +29,7 @@ export default function RootLayout({
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
-        {children}
-
-        <Suspense fallback={null}>
-          <BotonWhatsAppFlotante />
-        </Suspense>
-      </body>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }
