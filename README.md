@@ -1,63 +1,88 @@
-# Nombre de la app
+# Arista
 
-> _Completar: qué hace la app en dos líneas. Qué problema resuelve y para quién._
+Catálogo web para vender y alquilar contenedores marítimos. Los visitantes ven los contenedores disponibles con sus fotos, piden una cotización o consultan por WhatsApp. El dueño administra todo desde un panel privado: publicaciones, fotos, disponibilidad y las solicitudes que llegan.
 
-## Integrantes
-
-| Nombre | GitHub | Rol en el equipo |
-|---|---|---|
-| _Completar_ | _@usuario_ | _ej.: back, front, scrum master…_ |
-| _Completar_ | | |
-| _Completar_ | | |
-| _Completar_ | | |
-| _Completar_ | | |
+**Problema que resuelve:** hoy la venta de contenedores se maneja por mensajes sueltos y fotos reenviadas. Arista junta el catálogo, el contacto y el seguimiento de cada cliente en un solo lugar.
 
 ## Links
 
-- **Repositorio:** _completar con la URL del repo (público, o con los profes como colaboradores)_
-- **App publicada:** _completar con la URL del frontend (Vercel u otra)_
-- **API publicada:** _completar con la URL del backend_
+- **App publicada:** <https://arista-project-tau.vercel.app>
+- **Repositorio:** <https://github.com/FrancoSilva52/arista-project>
+- **API:** publicada en MonsterASP (la usa la app; la URL está en las variables de Vercel)
+
+## Integrantes
+
+| Nombre | GitHub | Qué hizo |
+|---|---|---|
+| Franco Silva (líder) | [@FrancoSilva52](https://github.com/FrancoSilva52) | Diseño y colores, header y footer, pantalla de login, publicación del front en Vercel |
+| Gabriel Nicolás Silva | [@XNico41](https://github.com/XNico41) | Publicación de la API y la base en MonsterASP, modelos de contenedores e imágenes, pedido de cotización y consulta |
+| Agustín Escobar | [@coopbota](https://github.com/coopbota) | Configuración del sitio, integración con Cloudinary y subida de fotos |
+| Victor Bernal | [@victorumble](https://github.com/victorumble) | Tipos de contenedor, detalle del contenedor, botones de WhatsApp |
+| Joselin Soria | [@joselinsoria2-cmyk](https://github.com/joselinsoria2-cmyk) | Catálogo, autenticación de la API, panel de administración (contenedores, historial, solicitudes, datos de contacto), gestión de fotos y galería |
+
+## Qué se puede hacer
+
+**Visitantes**
+- Ver el catálogo con foto, tipo, medida, condición y precio (venta, alquiler o “Consultar”).
+- Abrir cada contenedor y pasar sus fotos en una galería (con flechas, miniaturas o deslizando en el celular).
+- Consultar por WhatsApp con el mensaje ya escrito, desde el detalle o desde el botón flotante.
+- Pedir una cotización (tipo, medida, compra o alquiler, cantidad, lugar y fecha de entrega) o dejar una consulta.
+
+**Administrador** (`/login` → `/admin`)
+- Cargar, editar y dar de baja contenedores.
+- Cambiar la disponibilidad (disponible, reservado, alquilado, vendido) y ver el historial de cambios de cada uno.
+- Subir fotos, ordenarlas, elegir la principal y borrarlas.
+- Ver la bandeja de solicitudes, filtrarlas por estado y tipo, anotar qué se hizo y marcarlas como respondidas.
+- Cambiar el número de WhatsApp, el mensaje, el email, el horario y el tiempo de respuesta, sin tocar código.
+
+**Próximos pasos (Etapa 2):** búsqueda y filtros del catálogo, destacados en el inicio, SEO, tipos de contenedor desde el panel y métricas de visitas.
 
 ## Tecnologías
 
 | Parte | Tecnología |
 |---|---|
-| Backend | .NET 10, ASP.NET Core Web API (controladores), arquitectura en capas |
-| Base de datos | SQL Server con Entity Framework Core 10 |
-| Autenticación | JWT (Bearer) — _falta sumar usuarios con ASP.NET Core Identity_ |
-| Documentación de la API | Swagger (Swashbuckle) en `/swagger` |
-| Frontend | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Axios |
-| Deploy | _Completar (Vercel para el front; Render, Railway, Azure… para el back). No AWS._ |
+| Frontend | Next.js 16 (App Router, Server Actions), React 19, TypeScript, Tailwind CSS 4, React Hook Form + Zod |
+| Backend | .NET 10, ASP.NET Core Web API con controladores, arquitectura en tres capas |
+| Base de datos | SQL Server con Entity Framework Core 10 (migraciones) |
+| Autenticación | ASP.NET Core Identity + JWT (el token viaja en una cookie `httpOnly`) |
+| Imágenes | Cloudinary |
+| Documentación de la API | Swagger en `/swagger` |
+| Deploy | Front en Vercel (se publica solo con cada push a `main`). API y base en MonsterASP, publicada con GitHub Actions |
+
+## Arquitectura
+
+```
+Navegador ──► Next.js (Vercel) ──► API .NET (MonsterASP) ──► SQL Server (MonsterASP)
+                                          │
+                                          └──► Cloudinary (fotos)
+```
+
+El navegador nunca llama a la API directo: las páginas y las Server Actions de Next lo hacen desde el servidor y le agregan el token del admin.
 
 ## Estructura del repositorio (monorepo)
 
 ```
-arista/
-├── backend/                          ← solución .NET (Arista.sln)
-│   ├── .config/dotnet-tools.json     ← herramienta dotnet-ef (dotnet tool restore)
-│   ├── Arista.PresentationLayer/     ← Web API: Controllers, Middlewares, Program.cs, appsettings
-│   ├── Arista.BusinessLayer/         ← Services, DTOs y AddBusinessLayer() (reglas de negocio)
-│   ├── Arista.DataAccessLayer/       ← EF Core: DbContext, Models, Configurations, Repositories, Migrations, AddDataAccessLayer()
-│   └── Arista.Common/                ← lo que comparten todas las capas (PagedResult<T>)
-├── frontend/                         ← app Next.js
-│   ├── app/                          ← rutas (page.tsx, layout.tsx)
-│   ├── components/                   ← componentes reutilizables
-│   ├── lib/api.ts                    ← instancia de Axios apuntando al backend
-│   ├── actions/                      ← Server Actions ('use server')
-│   ├── context/                      ← estado global (Context API) o stores
-│   ├── proxy.ts                      ← protege /dashboard/* (redirige a /login sin token)
-│   └── .env.example                  ← plantilla de .env.local (NEXT_PUBLIC_API_URL)
-├── docs/                             ← convenciones, backlog, funcionalidades a futuro
-└── README.md
+arista-project/
+├── backend/
+│   ├── Arista.PresentationLayer/     ← API: controladores (públicos y /api/admin), middlewares, Program.cs
+│   ├── Arista.BusinessLayer/         ← servicios, DTOs, mappers y reglas de negocio
+│   ├── Arista.DataAccessLayer/       ← EF Core: modelos, configuraciones, repositorios, migraciones, seed
+│   └── Arista.Common/                ← lo que comparten las capas (PagedResult<T>)
+├── frontend/
+│   ├── app/(sitio)/                  ← páginas del sitio y del panel (/contenedores, /cotizar, /admin…)
+│   ├── app/login/                    ← pantalla de login
+│   ├── components/                   ← componentes (tarjetas, galería, formularios, tablas del panel)
+│   ├── actions/                      ← Server Actions (login, alta de contenedor, fotos, solicitudes…)
+│   ├── lib/                          ← llamadas a la API, tipos y formato de precios y fechas
+│   └── proxy.ts                      ← protege /admin (sin sesión, manda al login)
+└── .github/workflows/api.yml         ← publica la API en MonsterASP con cada push a main que toque backend/
 ```
 
-Tres capas, con referencias en un solo sentido: **Presentación → Negocio → Datos**, y las tres usan **Common**. Ninguna capa conoce a la de arriba.
-
-Cada proyecto tiene solo los paquetes que usa: Entity Framework y SQL Server están en `DataAccessLayer`. La API solo suma `Microsoft.EntityFrameworkCore.Design`, que necesita `dotnet ef` en el proyecto de arranque (no se publica). Cada capa registra lo suyo con un método de extensión, y `Program.cs` solo los llama:
+Tres capas, con referencias en un solo sentido: **Presentación → Negocio → Datos**, y las tres usan **Common**. Cada capa registra lo suyo con un método de extensión, y `Program.cs` solo los llama:
 
 ```csharp
-builder.Services.AddDataAccessLayer(builder.Configuration);   // DbContext y repositorios
-builder.Services.AddBusinessLayer();                          // servicios
+builder.Services.AddDataAccessLayer(builder.Configuration);
+builder.Services.AddBusinessLayer();
 ```
 
 ## Cómo correrlo en tu compu
@@ -66,9 +91,10 @@ builder.Services.AddBusinessLayer();                          // servicios
 
 - [.NET SDK 10](https://dotnet.microsoft.com/download) (`dotnet --version` → 10.x)
 - [Node.js](https://nodejs.org/) 20 o más nuevo (`node -v`)
-- SQL Server instalado y corriendo (Developer o Express; se administra con SQL Server Management Studio), o una base SQL Server en la nube (por ejemplo Azure SQL)
+- SQL Server instalado y corriendo (Developer o Express)
+- Una cuenta gratis de [Cloudinary](https://cloudinary.com/) para las fotos
 
-> **Windows y rutas largas:** si al compilar aparece un error de que la ruta “supera el límite máximo”, cloná el repo en una carpeta corta (por ejemplo `C:\dev\proyecto-final`).
+> **Windows y rutas largas:** si al compilar aparece un error de que la ruta “supera el límite máximo”, cloná el repo en una carpeta corta (por ejemplo `C:\dev\arista-project`).
 
 ### 0. Configuración
 
@@ -79,7 +105,7 @@ builder.Services.AddBusinessLayer();                          // servicios
 | `appsettings.json` | todas las claves, con los valores **vacíos** | Sí |
 | `appsettings.Development.json` | los valores de **tu compu** (base, clave JWT) | **No** (`appsettings.*.json` está en el `.gitignore`) |
 
-.NET lee primero `appsettings.json`, después `appsettings.{Entorno}.json` y al final las variables de entorno, y cada uno pisa al anterior. En tu compu el entorno es `Development` (lo pone `launchSettings.json`; `dotnet ef` también lo usa). Publicada, la API corre como `Production` y toma todo de las **variables de entorno de la plataforma**: `ConnectionStrings__DefaultConnection`, `JwtSettings__SecretKey`, `Cors__AllowedOrigins__0` (el `__` reemplaza a los dos puntos).
+.NET lee primero `appsettings.json`, después `appsettings.{Entorno}.json` y al final las variables de entorno, y cada uno pisa al anterior. En tu compu el entorno es `Development` (lo pone `launchSettings.json`; `dotnet ef` también lo usa). Publicada, la API corre como `Production` y toma todo de las **variables de entorno de MonsterASP**: `ConnectionStrings__DefaultConnection`, `JwtSettings__SecretKey`, `Cors__AllowedOrigins__0`, `Admin__Email`, `Admin__Password`, `Cloudinary__CloudName`, `Cloudinary__ApiKey` y `Cloudinary__ApiSecret` (el `__` reemplaza a los dos puntos).
 
 Cada integrante crea su `appsettings.Development.json` junto al `appsettings.json`:
 
@@ -96,10 +122,23 @@ Cada integrante crea su `appsettings.Development.json` junto al `appsettings.jso
   },
   "Cors": {
     "AllowedOrigins": [ "http://localhost:3000" ]
+  },
+  "Admin": {
+    "Email": "admin@ejemplo.com",
+    "Password": "UnaClaveDePrueba1!"
+  },
+  "Cloudinary": {
+    "CloudName": "tu-cloud-name",
+    "ApiKey": "tu-api-key",
+    "ApiSecret": "tu-api-secret"
+  },
+  "DataSeed": {
+    "Enabled": true
   }
 }
 ```
 
+- Cloudinary: sin estos tres datos la API funciona, pero falla todo lo de fotos.
 - Si tu instancia tiene nombre (por ejemplo SQL Express): `Server=localhost\SQLEXPRESS` (en JSON la barra va doble).
 - Para usar LocalDB (viene con Visual Studio): `Server=(localdb)\MSSQLLocalDB`.
 - Con usuario y contraseña de SQL Server (Docker o la nube): `Server=...;Database=Arista;User Id=...;Password=...;TrustServerCertificate=True`.
@@ -111,7 +150,7 @@ Cada integrante crea su `appsettings.Development.json` junto al `appsettings.jso
 Copy-Item .env.example .env.local
 ```
 
-`.env.local` no se sube. En Vercel, `NEXT_PUBLIC_API_URL` se carga en el panel del proyecto.
+`.env.local` no se sube. Tiene `NEXT_PUBLIC_API_URL` (la API, terminada en `/api`) y `NEXT_PUBLIC_SITE_URL` (la dirección del sitio). En Vercel las dos se cargan en el panel del proyecto.
 
 ### 1. Backend
 
@@ -120,7 +159,7 @@ cd backend
 dotnet restore
 ```
 
-Instalá la herramienta de migraciones (queda fijada en `.config/dotnet-tools.json`, así todo el equipo usa la misma versión) y creá la base aplicando las migraciones. La primera, `InitialCreate`, ya viene en el repo: crea la base `Arista` (por ahora solo con la tabla `__EFMigrationsHistory`, porque todavía no hay modelos). Las migraciones viven en la capa de datos (`--project`) y toman la configuración de la API (`--startup-project`). Después levantá la API:
+Instalá la herramienta de migraciones (queda fijada en `.config/dotnet-tools.json`, así todo el equipo usa la misma versión) y creá la base aplicando las migraciones. Las migraciones viven en la capa de datos (`--project`) y toman la configuración de la API (`--startup-project`). Después levantá la API:
 
 ```bash
 dotnet tool restore
@@ -132,6 +171,8 @@ dotnet run --project Arista.PresentationLayer
 - Swagger: <http://localhost:5080/swagger>
 - Prueba rápida: <http://localhost:5080/api/health> → `{ "status": "ok", ... }`
 
+En desarrollo, al arrancar se cargan solos los datos de ejemplo (tipos de contenedor, un contenedor, dos solicitudes) y el usuario admin que pongas en `Admin:Email` y `Admin:Password` de tu `appsettings.Development.json`.
+
 ### 2. Frontend
 
 En otra terminal:
@@ -142,7 +183,7 @@ npm install
 npm run dev                    # toma NEXT_PUBLIC_API_URL de frontend/.env.local
 ```
 
-Abrí <http://localhost:3000>: la página de inicio llama a `/api/health` y muestra **Backend: ok** si todo está conectado.
+Abrí <http://localhost:3000/contenedores> para ver el catálogo y <http://localhost:3000/login> para entrar al panel.
 
 ### Crear una migración (cuando agreguen un modelo)
 
@@ -189,15 +230,13 @@ dotnet ef database update --project Arista.DataAccessLayer --startup-project Ari
 Remove-Item Env:ConnectionStrings__DefaultConnection
 ```
 
-## Usuario de prueba
+## Usuario administrador
 
-| Rol | Email | Contraseña |
-|---|---|---|
-| Admin | _completar_ | _completar (solo de prueba, nunca una real)_ |
-| Usuario | _completar_ | _completar_ |
+No hay usuario de prueba publicado en el repo. En tu compu, el admin se crea solo con el email y la contraseña que pongas en `Admin` de tu `appsettings.Development.json`. El de producción lo tiene el equipo.
 
-## Cómo trabajamos con Git
+## Cómo trabajamos
 
-- Ramas fijas: `main` (lo publicado) y `develop` (donde se junta todo). Cada tarea en su rama, que sale de `develop` y vuelve a `develop` por pull request: `feature/12-login`, `fix/15-precio-negativo`.
-- Mensajes de commit cortos y que digan qué cambia: `feat: agrega el alta de productos`, `fix: valida precio mayor a 0`.
+- Las tareas se organizan en historias de usuario (HU-01 a HU-24) en un tablero Kanban compartido.
+- Ramas: `main` (lo publicado), `testing` y `dev`. Cada push a `main` publica el front en Vercel, y si toca `backend/`, también la API en MonsterASP.
+- Mensajes de commit cortos que dicen qué se hizo: `se agrega catalogo`, `se corrige el formulario de cotizacion`.
 - Nunca se suben `appsettings.Development.json`, `.env.local` ni claves reales.
