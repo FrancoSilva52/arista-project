@@ -1,4 +1,6 @@
-﻿using Arista.BusinessLayer.DTOs.Consultas;
+using Arista.BusinessLayer.DTOs.Consultas;
+using Arista.BusinessLayer.Mappers;
+using Arista.Common.DTOs;
 using Arista.DataAccessLayer.Models;
 using Arista.DataAccessLayer.Models.Enums;
 using Arista.DataAccessLayer.Repositories;
@@ -101,6 +103,44 @@ public class ConsultaService : IConsultaService
             Numero = Numero(consulta.Tipo, consulta.Id)
         };
     }
+
+    public async Task<PagedResult<ConsultaListadoDto>> ListarAsync(
+        EstadoConsulta? estado, TipoConsulta? tipo, int page, int pageSize)
+    {
+        if (page < 1) page = 1;
+        if (pageSize < 1 || pageSize > 100) pageSize = 20;
+
+        var (items, total) = await _repository.ListarAsync(estado, tipo, page, pageSize);
+
+        return new PagedResult<ConsultaListadoDto>
+        {
+            Items = items.Select(ConsultaMapper.ToListadoDto).ToList(),
+            TotalCount = total,
+            PageIndex = page,
+            PageSize = pageSize
+        };
+    }
+
+    public async Task<ConsultaDetalleDto> ObtenerAsync(int id)
+    {
+        var consulta = await _repository.ObtenerPorIdAsync(id)
+            ?? throw new KeyNotFoundException($"No existe la solicitud {id}");
+        return ConsultaMapper.ToDetalleDto(consulta);
+    }
+
+    public async Task ActualizarAsync(int id, ActualizarConsultaDto dto)
+    {
+        var consulta = await _repository.ObtenerPorIdAsync(id)
+            ?? throw new KeyNotFoundException($"No existe la solicitud {id}");
+
+        consulta.Estado = dto.Estado!.Value;
+        consulta.NotaInterna = Limpiar(dto.NotaInterna);
+        consulta.Responsable = Limpiar(dto.Responsable);
+
+        await _repository.GuardarCambiosAsync();
+    }
+
+    public Task<int> ContarNuevasAsync() => _repository.ContarNuevasAsync();
 
     private static string? Limpiar(string? texto) =>
         string.IsNullOrWhiteSpace(texto) ? null : texto.Trim();

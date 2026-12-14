@@ -1,4 +1,6 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
+import ContadorNuevas from '@/components/admin/ContadorNuevas';
 import { logout } from '@/actions/sesion';
 
 export default function AdminLayout({ children }: LayoutProps<'/admin'>) {
@@ -9,6 +11,11 @@ export default function AdminLayout({ children }: LayoutProps<'/admin'>) {
         <nav className="grid gap-2 text-sm font-medium">
           <Link href="/admin/contenedores" className="rounded-md px-2 py-1 text-tinta transition-colors hover:bg-superficie hover:text-marca">Contenedores</Link>
           <Link href="/admin/contenedores/nuevo" className="rounded-md px-2 py-1 text-tinta transition-colors hover:bg-superficie hover:text-marca">Nuevo contenedor</Link>
+          <Link href="/admin/solicitudes" className="rounded-md px-2 py-1 text-tinta transition-colors hover:bg-superficie hover:text-marca">
+            Solicitudes
+            <Suspense fallback={null}><ContadorNuevas /></Suspense>
+          </Link>
+          <Link href="/admin/configuracion" className="rounded-md px-2 py-1 text-tinta transition-colors hover:bg-superficie hover:text-marca">Datos de contacto</Link>
         </nav>
         <form action={logout} className="mt-6">
           <button className="w-full rounded-md border border-marca px-3 py-2 text-sm font-semibold text-marca transition-colors hover:bg-marca hover:text-fondo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Cerrar sesión</button>

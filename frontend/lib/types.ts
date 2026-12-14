@@ -90,3 +90,37 @@ export interface Configuracion {
   logoUrl: string | null;
   fechaModificacion: string;
 }
+
+export type EstadoConsulta = 'Nueva' | 'EnProceso' | 'Respondida' | 'Cerrada';
+
+export const ESTADOS_CONSULTA: { valor: EstadoConsulta; texto: string }[] = [
+  { valor: 'Nueva', texto: 'Nueva' },
+  { valor: 'EnProceso', texto: 'En proceso' },
+  { valor: 'Respondida', texto: 'Respondida' },
+  { valor: 'Cerrada', texto: 'Cerrada' },
+];
+
+export interface ConsultaListado {
+  id: number;
+  numero: string;
+  tipo: TipoConsulta;
+  estado: EstadoConsulta;
+  fecha: string;
+  nombre: string;
+  email: string | null;
+  telefono: string | null;
+  producto: string;
+  modalidad: string | null;
+  cantidad: number;
+}
+
+export interface ConsultaDetalle extends ConsultaListado {
+  contenedorId: number | null;
+  contenedorTitulo: string | null;
+  localidadEntrega: string | null;
+  plazoAlquilerMeses: number | null;
+  fechaEstimada: string | null;
+  mensaje: string | null;
+  responsable: string | null;
+  notaInterna: string | null;
+}

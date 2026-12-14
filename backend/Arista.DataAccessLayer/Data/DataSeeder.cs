@@ -48,25 +48,41 @@ public static class DataSeeder
         using var scope = services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        if (await db.Contenedores.AnyAsync())
-            return;
-
-        db.Contenedores.Add(new Contenedor
+        if (!await db.Contenedores.AnyAsync())
         {
-            Titulo = "Contenedor 40' High Cube usado",
-            Slug = "contenedor-40-high-cube-usado",
-            Descripcion = "Estructura sana, puertas con burletes nuevos. Ideal para depósito.",
-            TipoContenedorId = 2,
-            Medida = Medida.Pies40HC,
-            Capacidad = "76 m³ · 28.600 kg",
-            Condicion = Condicion.Usado,
-            Modalidad = Modalidad.Ambas,
-            Precio = 3200,
-            PrecioAlquilerMensual = 180,
-            Moneda = Moneda.USD,
-            Ubicacion = "Buenos Aires",
-            FechaAlta = DateTime.UtcNow
-        });
+            db.Contenedores.Add(new Contenedor
+            {
+                Titulo = "Contenedor 40' High Cube usado",
+                Slug = "contenedor-40-high-cube-usado",
+                Descripcion = "Estructura sana, puertas con burletes nuevos. Ideal para depósito.",
+                TipoContenedorId = 2,
+                Medida = Medida.Pies40HC,
+                Capacidad = "76 m³ · 28.600 kg",
+                Condicion = Condicion.Usado,
+                Modalidad = Modalidad.Ambas,
+                Precio = 3200,
+                PrecioAlquilerMensual = 180,
+                Moneda = Moneda.USD,
+                Ubicacion = "Buenos Aires",
+                FechaAlta = DateTime.UtcNow
+            });
+        }
+
+        if (!await db.Consultas.AnyAsync())
+        {
+            db.Consultas.AddRange(
+                new Consulta
+                {
+                    Tipo = TipoConsulta.Cotizacion, TipoContenedorId = 2, Medida = Medida.Pies40HC,
+                    Modalidad = Modalidad.Alquiler, Cantidad = 2, LocalidadEntrega = "Rosario, Santa Fe",
+                    PlazoAlquilerMeses = 6, Nombre = "Laura Gómez", Email = "laura@example.com", Fecha = DateTime.UtcNow
+                },
+                new Consulta
+                {
+                    Tipo = TipoConsulta.Consulta, Nombre = "Pedro Ruiz", Telefono = "11 5555-0000",
+                    Mensaje = "¿Hacen envíos a Córdoba?", Fecha = DateTime.UtcNow.AddDays(-1)
+                });
+        }
 
         await db.SaveChangesAsync();
     }
