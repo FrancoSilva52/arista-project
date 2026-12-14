@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Arista.BusinessLayer.Extensions;
 using Arista.DataAccessLayer.Extensions;
 using Arista.PresentationLayer.Extensions;
@@ -36,15 +37,16 @@ builder.Services.AddCors(options =>
               .AllowCredentials());   // para cookies (withCredentials en Axios)
 });
 
-// JWT: validación de tokens (sin usuarios todavía).
 builder.Services.AddJwtAuthentication(builder.Configuration);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddSwaggerWithJwt();
 
 var app = builder.Build();
 
-await app.Services.UseInitialDataSeedAsync(builder.Configuration);
+await app.Services.SeedAdminAsync(app.Configuration);
+await app.Services.UseInitialDataSeedAsync(app.Configuration);
 
 // ─────────────────────────────────────────────────────────────
 // 2) Pipeline de middlewares (el orden importa)
@@ -52,10 +54,8 @@ await app.Services.UseInitialDataSeedAsync(builder.Configuration);
 
 app.UseMiddleware<ExceptionHandlingMiddleware>();   // temprano: atrapa errores de todo lo que sigue
 
-
     app.UseSwagger();
     app.UseSwaggerUI();   // → /swagger
-
 
 app.UseCors("AllowFront");     // antes de autenticación (preflight OPTIONS sin token)
 app.UseAuthentication();       // ¿quién sos?
