@@ -1,16 +1,14 @@
 
 import Link from "next/link";
+import { Suspense } from "react";
 import HeaderMenuDismissal from "@/components/HeaderMenuDismissal";
+import MenuPerfil, { OpcionIniciarSesion } from "@/components/MenuPerfil";
 
 const dropdownClassName =
     "absolute right-0 top-full z-50 mt-2 min-w-44 rounded-lg border border-superficie bg-fondo py-2 text-sm text-tinta shadow-lg";
 
 const dropdownLinkClassName =
     "block px-4 py-2 transition-colors hover:bg-superficie hover:text-marca focus-visible:bg-superficie focus-visible:outline-none";
-
-type MockUserRole = "seller" | "customer" | null;
-
-const mockUserRole: MockUserRole = null;
 
 export default function Header() {
     return (
@@ -126,56 +124,9 @@ export default function Header() {
                             </svg>
                         </summary>
                         <ul className={dropdownClassName}>
-                            {mockUserRole === null ? (
-                                <li>
-                                    <Link href="/login" className={dropdownLinkClassName}>
-                                        Iniciar sesión
-                                    </Link>
-                                </li>
-                            ) : mockUserRole === "seller" ? (
-                                <>
-                                    <li>
-                                        <Link href="/admin/contenedores" className={dropdownLinkClassName}>
-                                            Panel de administración
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <button
-                                            type="button"
-                                            className={`${dropdownLinkClassName} w-full text-left`}
-                                        >
-                                            Perfil
-                                        </button>
-                                    </li>
-                                    <li>
-                                        <button
-                                            type="button"
-                                            className={`${dropdownLinkClassName} w-full text-left`}
-                                        >
-                                            Cerrar sesión
-                                        </button>
-                                    </li>
-                                </>
-                            ) : (
-                                <>
-                                    <li>
-                                        <button
-                                            type="button"
-                                            className={`${dropdownLinkClassName} w-full text-left`}
-                                        >
-                                            Cerrar sesión
-                                        </button>
-                                    </li>
-                                    <li>
-                                        <button
-                                            type="button"
-                                            className={`${dropdownLinkClassName} w-full text-left`}
-                                        >
-                                            Configuración de perfil
-                                        </button>
-                                    </li>
-                                </>
-                            )}
+                            <Suspense fallback={<OpcionIniciarSesion />}>
+                                <MenuPerfil />
+                            </Suspense>
                         </ul>
                     </details>
                 </div>
