@@ -49,12 +49,12 @@ export default function Header() {
                         </summary>
                         <ul className={dropdownClassName}>
                             <li>
-                                <Link href="/#venta" className={dropdownLinkClassName}>
+                                <Link href="/contenedores?modalidad=Venta" className={dropdownLinkClassName}>
                                     Venta
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/#alquileres" className={dropdownLinkClassName}>
+                                <Link href="/contenedores?modalidad=Alquiler" className={dropdownLinkClassName}>
                                     Alquileres
                                 </Link>
                             </li>
@@ -93,11 +93,6 @@ export default function Header() {
                             <li>
                                 <Link href="/contacto" className={dropdownLinkClassName}>
                                     Contacto
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/#nosotros" className={dropdownLinkClassName}>
-                                    Nosotros
                                 </Link>
                             </li>
                         </ul>

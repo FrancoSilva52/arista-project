@@ -20,9 +20,6 @@ export default async function FooterComponents() {
           <p className="mt-2 max-w-xs text-neutro-oscuro">
             Soluciones en containers para cada proyecto.
           </p>
-          <Link href="/#nosotros" className={`mt-3 inline-block ${footerLinkClass}`}>
-            Nosotros
-          </Link>
         </section>
 
         <section aria-labelledby="footer-containers">
@@ -31,17 +28,17 @@ export default async function FooterComponents() {
           </h2>
           <ul className="mt-2 space-y-2 text-neutro-oscuro">
             <li>
-              <Link href="/#containers" className={footerLinkClass}>
+              <Link href="/contenedores" className={footerLinkClass}>
                 Catálogo
               </Link>
             </li>
             <li>
-              <Link href="/#venta" className={footerLinkClass}>
+              <Link href="/contenedores?modalidad=Venta" className={footerLinkClass}>
                 Venta
               </Link>
             </li>
             <li>
-              <Link href="/#alquileres" className={footerLinkClass}>
+              <Link href="/contenedores?modalidad=Alquiler" className={footerLinkClass}>
                 Alquileres
               </Link>
             </li>
