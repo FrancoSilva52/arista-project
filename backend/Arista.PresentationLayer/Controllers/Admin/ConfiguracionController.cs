@@ -4,6 +4,7 @@ using Arista.BusinessLayer.Services;
 
 namespace Arista.PresentationLayer.Controllers.Admin;
 
+[Route("api/admin/[controller]")]
 public class ConfiguracionController : AdminControllerBase
 {
     private readonly IConfiguracionService _service;

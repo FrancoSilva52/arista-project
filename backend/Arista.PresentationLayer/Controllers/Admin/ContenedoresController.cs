@@ -5,6 +5,7 @@ using Arista.Common.DTOs;
 
 namespace Arista.PresentationLayer.Controllers.Admin;
 
+[Route("api/admin/[controller]")]
 public class ContenedoresController : AdminControllerBase
 {
     private readonly IContenedorService _service;

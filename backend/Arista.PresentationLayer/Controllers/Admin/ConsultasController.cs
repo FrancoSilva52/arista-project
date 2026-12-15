@@ -6,6 +6,7 @@ using Arista.DataAccessLayer.Models.Enums;
 
 namespace Arista.PresentationLayer.Controllers.Admin;
 
+[Route("api/admin/[controller]")]
 public class ConsultasController : AdminControllerBase
 {
     private readonly IConsultaService _service;

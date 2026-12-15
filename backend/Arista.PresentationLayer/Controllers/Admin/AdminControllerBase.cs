@@ -6,7 +6,6 @@ namespace Arista.PresentationLayer.Controllers.Admin;
 
 [ApiController]
 [Authorize(Roles = "Admin")]
-[Route("api/admin/[controller]")]
 public abstract class AdminControllerBase : ControllerBase
 {
     protected string UsuarioActual =>

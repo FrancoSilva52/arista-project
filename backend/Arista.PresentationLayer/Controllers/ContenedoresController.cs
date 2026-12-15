@@ -18,9 +18,9 @@ public class ContenedoresController : ControllerBase
 
     [HttpGet]
     public async Task<ActionResult<PagedResult<ContenedorListadoDto>>> Listar(
-        [FromQuery] int page = 1, [FromQuery] int pageSize = 12)
+        [FromQuery] ContenedorFiltroDto filtro)
     {
-        return Ok(await _service.ListarPublicosAsync(page, pageSize));
+        return Ok(await _service.ListarPublicosAsync(filtro));
     }
 
     [HttpGet("{id:int}")]

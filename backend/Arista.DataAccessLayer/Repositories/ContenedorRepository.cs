@@ -1,4 +1,5 @@
 using Arista.DataAccessLayer.Data;
+using Arista.DataAccessLayer.Filtros;
 using Arista.DataAccessLayer.Models;
 using Arista.DataAccessLayer.Models.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -22,13 +23,18 @@ public class ContenedorRepository : IContenedorRepository
             .FirstOrDefaultAsync(c => c.Id == id && c.Activo);
     }
 
-    public async Task<(List<Contenedor> Items, int Total)> ListarPublicosAsync(int page, int pageSize)
+    public async Task<(List<Contenedor> Items, int Total)> ListarPublicosAsync(
+        FiltroContenedores filtro,
+        int page,
+        int pageSize)
     {
         var query = _context.Contenedores
             .AsNoTracking()
             .Where(c => c.Activo
                      && c.Disponibilidad != Disponibilidad.Vendido
                      && c.Disponibilidad != Disponibilidad.Alquilado);
+
+        query = AplicarFiltro(query, filtro);
 
         var total = await query.CountAsync();
 
@@ -42,6 +48,23 @@ public class ContenedorRepository : IContenedorRepository
             .ToListAsync();
 
         return (items, total);
+    }
+
+    private static IQueryable<Contenedor> AplicarFiltro(
+        IQueryable<Contenedor> query,
+        FiltroContenedores filtro)
+    {
+        if (!string.IsNullOrWhiteSpace(filtro.Texto))
+        {
+            var texto = filtro.Texto.Trim();
+
+            query = query.Where(c =>
+                c.Titulo.Contains(texto) ||
+                c.TipoContenedor.Nombre.Contains(texto) ||
+                (c.Descripcion != null && c.Descripcion.Contains(texto)));
+        }
+
+        return query;
     }
 
     public async Task<(List<Contenedor> Items, int Total)> ListarAdminAsync(int page, int pageSize)

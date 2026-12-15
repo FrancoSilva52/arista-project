@@ -5,6 +5,7 @@ using Arista.BusinessLayer.Helpers;
 using Arista.DataAccessLayer.Models;
 using Arista.DataAccessLayer.Models.Enums;
 using Arista.DataAccessLayer.Repositories;
+using Arista.DataAccessLayer.Filtros;
 
 namespace Arista.BusinessLayer.Services;
 
@@ -32,12 +33,17 @@ public class ContenedorService : IContenedorService
         return ContenedorMapper.ToDetalleDto(contenedor);
     }
 
-    public async Task<PagedResult<ContenedorListadoDto>> ListarPublicosAsync(int page, int pageSize)
+    public async Task<PagedResult<ContenedorListadoDto>> ListarPublicosAsync(ContenedorFiltroDto dto)
     {
-        if (page < 1) page = 1;
-        if (pageSize < 1 || pageSize > 48) pageSize = 12;
+        var page = dto.Page < 1 ? 1 : dto.Page;
+        var pageSize = dto.PageSize is < 1 or > 48 ? 12 : dto.PageSize;
 
-        var (items, total) = await _repository.ListarPublicosAsync(page, pageSize);
+        var filtro = new FiltroContenedores
+        {
+            Texto = dto.Q
+        };
+
+        var (items, total) = await _repository.ListarPublicosAsync(filtro, page, pageSize);
 
         return new PagedResult<ContenedorListadoDto>
         {
@@ -116,8 +122,10 @@ public class ContenedorService : IContenedorService
         contenedor.PrecioAlquilerMensual = dto.Modalidad == Modalidad.Venta ? null : dto.PrecioAlquilerMensual;
         contenedor.Moneda = dto.Moneda;
         contenedor.Ubicacion = dto.Ubicacion?.Trim();
+
         if (contenedor.Disponibilidad != dto.Disponibilidad)
             RegistrarMovimiento(contenedor, dto.Disponibilidad, "Cambio desde la edición", usuario);
+
         contenedor.Disponibilidad = dto.Disponibilidad;
         contenedor.FechaModificacion = DateTime.UtcNow;
 
@@ -131,6 +139,7 @@ public class ContenedorService : IContenedorService
 
         contenedor.Activo = false;
         contenedor.FechaModificacion = DateTime.UtcNow;
+
         await _repository.GuardarCambiosAsync();
     }
 
@@ -154,6 +163,7 @@ public class ContenedorService : IContenedorService
     {
         if (disponibilidad == Disponibilidad.Alquilado && modalidad == Modalidad.Venta)
             throw new ArgumentException("Un contenedor que solo se vende no puede estar Alquilado");
+
         if (disponibilidad == Disponibilidad.Vendido && modalidad == Modalidad.Alquiler)
             throw new ArgumentException("Un contenedor que solo se alquila no puede estar Vendido");
     }

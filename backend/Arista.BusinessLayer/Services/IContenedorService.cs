@@ -8,7 +8,7 @@ public interface IContenedorService
 {
     Task<ContenedorDetalleDto> ObtenerAsync(int id);
 
-    Task<PagedResult<ContenedorListadoDto>> ListarPublicosAsync(int page, int pageSize);
+    Task<PagedResult<ContenedorListadoDto>> ListarPublicosAsync(ContenedorFiltroDto dto);
 
     Task<PagedResult<ContenedorListadoDto>> ListarAdminAsync(int page, int pageSize);
 
