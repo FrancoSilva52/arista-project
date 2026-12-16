@@ -1,3 +1,4 @@
+
 using Arista.DataAccessLayer.Data;
 using Arista.DataAccessLayer.Filtros;
 using Arista.DataAccessLayer.Models;
@@ -100,5 +101,11 @@ public class ContenedorRepository : IContenedorRepository
     {
         return await _context.Contenedores
             .AnyAsync(c => c.Id == id && c.Activo);
+    }
+
+    public async Task<int> ContarDestacadosAsync()
+    {
+        return await _context.Contenedores
+            .CountAsync(c => c.Activo && c.Destacado);
     }
 }

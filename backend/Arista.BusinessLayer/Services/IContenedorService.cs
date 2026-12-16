@@ -1,3 +1,4 @@
+
 using Arista.BusinessLayer.DTOs.Contenedores;
 using Arista.Common.DTOs;
 using Arista.DataAccessLayer.Models.Enums;
@@ -19,4 +20,6 @@ public interface IContenedorService
     Task EliminarAsync(int id);
 
     Task CambiarDisponibilidadAsync(int id, Disponibilidad disponibilidad, string? comentario, string usuario);
+
+    Task CambiarDestacadoAsync(int id, bool destacado);
 }

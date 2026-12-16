@@ -16,4 +16,6 @@ public interface IContenedorRepository
     Task GuardarCambiosAsync();
 
     Task<bool> ExisteAsync(int id);
+
+    Task<int> ContarDestacadosAsync();
 }

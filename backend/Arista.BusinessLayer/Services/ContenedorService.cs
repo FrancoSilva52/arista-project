@@ -15,6 +15,8 @@ public class ContenedorService : IContenedorService
     private readonly ITipoContenedorRepository _tipoRepository;
     private readonly IMovimientoRepository _movimientoRepository;
 
+    public const int MaxDestacados = 6;
+
     public ContenedorService(
         IContenedorRepository repository,
         ITipoContenedorRepository tipoRepository,
@@ -74,6 +76,7 @@ public class ContenedorService : IContenedorService
     {
         if (!await _tipoRepository.ExisteAsync(dto.TipoContenedorId))
             throw new ArgumentException("El tipo de contenedor no existe");
+
         ValidarModalidad(dto.Modalidad, dto.Disponibilidad);
 
         var contenedor = new Contenedor
@@ -107,6 +110,7 @@ public class ContenedorService : IContenedorService
 
         if (!await _tipoRepository.ExisteAsync(dto.TipoContenedorId))
             throw new ArgumentException("El tipo de contenedor no existe");
+
         ValidarModalidad(dto.Modalidad, dto.Disponibilidad);
 
         contenedor.Titulo = dto.Titulo.Trim();
@@ -127,6 +131,10 @@ public class ContenedorService : IContenedorService
             RegistrarMovimiento(contenedor, dto.Disponibilidad, "Cambio desde la edición", usuario);
 
         contenedor.Disponibilidad = dto.Disponibilidad;
+
+        if (dto.Disponibilidad is Disponibilidad.Vendido or Disponibilidad.Alquilado)
+            contenedor.Destacado = false;
+
         contenedor.FechaModificacion = DateTime.UtcNow;
 
         await _repository.GuardarCambiosAsync();
@@ -143,7 +151,11 @@ public class ContenedorService : IContenedorService
         await _repository.GuardarCambiosAsync();
     }
 
-    public async Task CambiarDisponibilidadAsync(int id, Disponibilidad disponibilidad, string? comentario, string usuario)
+    public async Task CambiarDisponibilidadAsync(
+        int id,
+        Disponibilidad disponibilidad,
+        string? comentario,
+        string usuario)
     {
         var contenedor = await _repository.ObtenerPorIdAsync(id)
             ?? throw new KeyNotFoundException($"No existe el contenedor {id}");
@@ -154,6 +166,32 @@ public class ContenedorService : IContenedorService
 
         RegistrarMovimiento(contenedor, disponibilidad, comentario, usuario);
         contenedor.Disponibilidad = disponibilidad;
+
+        if (disponibilidad is Disponibilidad.Vendido or Disponibilidad.Alquilado)
+            contenedor.Destacado = false;
+
+        contenedor.FechaModificacion = DateTime.UtcNow;
+
+        await _repository.GuardarCambiosAsync();
+    }
+
+    public async Task CambiarDestacadoAsync(int id, bool destacado)
+    {
+        var contenedor = await _repository.ObtenerPorIdAsync(id)
+            ?? throw new KeyNotFoundException($"No existe el contenedor {id}");
+
+        if (contenedor.Destacado == destacado) return;
+
+        if (destacado)
+        {
+            if (contenedor.Disponibilidad is Disponibilidad.Vendido or Disponibilidad.Alquilado)
+                throw new ArgumentException("No se puede destacar un contenedor vendido o alquilado");
+
+            if (await _repository.ContarDestacadosAsync() >= MaxDestacados)
+                throw new ArgumentException($"Ya hay {MaxDestacados} destacados. Desmarcá uno primero.");
+        }
+
+        contenedor.Destacado = destacado;
         contenedor.FechaModificacion = DateTime.UtcNow;
 
         await _repository.GuardarCambiosAsync();
@@ -168,7 +206,11 @@ public class ContenedorService : IContenedorService
             throw new ArgumentException("Un contenedor que solo se alquila no puede estar Vendido");
     }
 
-    private void RegistrarMovimiento(Contenedor contenedor, Disponibilidad nueva, string? comentario, string usuario)
+    private void RegistrarMovimiento(
+        Contenedor contenedor,
+        Disponibilidad nueva,
+        string? comentario,
+        string usuario)
     {
         _movimientoRepository.Agregar(new MovimientoContenedor
         {

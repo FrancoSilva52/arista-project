@@ -63,4 +63,11 @@ public class ContenedoresController : AdminControllerBase
         await _service.CambiarDisponibilidadAsync(id, dto.Disponibilidad!.Value, dto.Comentario, UsuarioActual);
         return NoContent();
     }
+
+    [HttpPatch("{id:int}/destacado")]
+    public async Task<IActionResult> CambiarDestacado(int id, CambiarDestacadoDto dto)
+    {
+        await _service.CambiarDestacadoAsync(id, dto.Destacado!.Value);
+        return NoContent();
+    }
 }
