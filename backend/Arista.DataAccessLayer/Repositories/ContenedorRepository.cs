@@ -68,9 +68,13 @@ public class ContenedorRepository : IContenedorRepository
         return query;
     }
 
-    public async Task<(List<Contenedor> Items, int Total)> ListarAdminAsync(int page, int pageSize)
+    public async Task<(List<Contenedor> Items, int Total)> ListarAdminAsync(
+        int page,
+        int pageSize)
     {
-        var query = _context.Contenedores.AsNoTracking().Where(c => c.Activo);
+        var query = _context.Contenedores
+            .AsNoTracking()
+            .Where(c => c.Activo);
 
         var total = await query.CountAsync();
 
@@ -107,5 +111,37 @@ public class ContenedorRepository : IContenedorRepository
     {
         return await _context.Contenedores
             .CountAsync(c => c.Activo && c.Destacado);
+    }
+
+    // T1: consulta base para los contenedores públicos
+    private IQueryable<Contenedor> Publicos()
+    {
+        return _context.Contenedores
+            .AsNoTracking()
+            .Include(c => c.TipoContenedor)
+            .Include(c => c.Imagenes.Where(i => i.EsPrincipal))
+            .Where(c => c.Activo
+                && c.Disponibilidad != Disponibilidad.Vendido
+                && c.Disponibilidad != Disponibilidad.Alquilado);
+    }
+
+    // T1: obtener contenedores destacados
+    public async Task<List<Contenedor>> ListarDestacadosAsync(int cantidad)
+    {
+        return await Publicos()
+            .Where(c => c.Destacado)
+            .OrderByDescending(c => c.FechaModificacion ?? c.FechaAlta)
+            .Take(cantidad)
+            .ToListAsync();
+    }
+
+    // T1: obtener los últimos contenedores cargados
+    public async Task<List<Contenedor>> ListarUltimosAsync(int cantidad)
+    {
+        return await Publicos()
+            .OrderByDescending(c => c.FechaAlta)
+            .ThenByDescending(c => c.Id)
+            .Take(cantidad)
+            .ToListAsync();
     }
 }

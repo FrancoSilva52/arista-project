@@ -13,6 +13,8 @@ public interface IContenedorService
 
     Task<PagedResult<ContenedorListadoDto>> ListarAdminAsync(int page, int pageSize);
 
+    Task<List<ContenedorListadoDto>> ListarDestacadosAsync();
+
     Task<ContenedorDetalleDto> CrearAsync(CreateContenedorDto dto);
 
     Task ActualizarAsync(int id, UpdateContenedorDto dto, string usuario);

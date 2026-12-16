@@ -72,6 +72,17 @@ public class ContenedorService : IContenedorService
         };
     }
 
+    // T2: obtener destacados o, si no hay, los últimos 6 cargados.
+    public async Task<List<ContenedorListadoDto>> ListarDestacadosAsync()
+    {
+        var items = await _repository.ListarDestacadosAsync(MaxDestacados);
+
+        if (items.Count == 0)
+            items = await _repository.ListarUltimosAsync(MaxDestacados);
+
+        return items.Select(ContenedorMapper.ToListadoDto).ToList();
+    }
+
     public async Task<ContenedorDetalleDto> CrearAsync(CreateContenedorDto dto)
     {
         if (!await _tipoRepository.ExisteAsync(dto.TipoContenedorId))
@@ -223,3 +234,4 @@ public class ContenedorService : IContenedorService
         });
     }
 }
+

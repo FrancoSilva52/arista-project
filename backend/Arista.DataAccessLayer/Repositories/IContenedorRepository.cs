@@ -18,4 +18,9 @@ public interface IContenedorRepository
     Task<bool> ExisteAsync(int id);
 
     Task<int> ContarDestacadosAsync();
+
+    // T1: consultas para la portada
+    Task<List<Contenedor>> ListarDestacadosAsync(int cantidad);
+
+    Task<List<Contenedor>> ListarUltimosAsync(int cantidad);
 }

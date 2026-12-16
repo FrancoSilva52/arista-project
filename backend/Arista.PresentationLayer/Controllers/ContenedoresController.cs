@@ -23,6 +23,13 @@ public class ContenedoresController : ControllerBase
         return Ok(await _service.ListarPublicosAsync(filtro));
     }
 
+   
+    [HttpGet("destacados")]
+    public async Task<ActionResult<List<ContenedorListadoDto>>> Destacados()
+    {
+        return Ok(await _service.ListarDestacadosAsync());
+    }
+
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ContenedorDetalleDto>> Obtener(int id)
     {
