@@ -40,11 +40,20 @@ public class ContenedorService : IContenedorService
         var page = dto.Page < 1 ? 1 : dto.Page;
         var pageSize = dto.PageSize is < 1 or > 48 ? 12 : dto.PageSize;
 
-        var filtro = new FiltroContenedores
-        {
-            Texto = dto.Q
-        };
-
+var filtro = new FiltroContenedores
+{
+    Texto = dto.Q,
+    TipoContenedorId = dto.TipoContenedorId,
+    Medida = dto.Medida,
+    Condicion = dto.Condicion,
+    Modalidad = dto.Modalidad,
+    Disponibilidad = dto.Disponibilidad,
+    Destacado = dto.Destacado,
+    PrecioVentaMinimo = dto.PrecioVentaMinimo,
+    PrecioVentaMaximo = dto.PrecioVentaMaximo,
+    PrecioAlquilerMinimo = dto.PrecioAlquilerMinimo,
+    PrecioAlquilerMaximo = dto.PrecioAlquilerMaximo
+};
         var (items, total) = await _repository.ListarPublicosAsync(filtro, page, pageSize);
 
         return new PagedResult<ContenedorListadoDto>

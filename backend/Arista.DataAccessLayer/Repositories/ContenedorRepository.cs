@@ -51,22 +51,60 @@ public class ContenedorRepository : IContenedorRepository
         return (items, total);
     }
 
-    private static IQueryable<Contenedor> AplicarFiltro(
-        IQueryable<Contenedor> query,
-        FiltroContenedores filtro)
+private static IQueryable<Contenedor> AplicarFiltro(
+    IQueryable<Contenedor> query,
+    FiltroContenedores filtro)
+{
+    if (!string.IsNullOrWhiteSpace(filtro.Texto))
     {
-        if (!string.IsNullOrWhiteSpace(filtro.Texto))
-        {
-            var texto = filtro.Texto.Trim();
+        var texto = filtro.Texto.Trim();
 
-            query = query.Where(c =>
-                c.Titulo.Contains(texto) ||
-                c.TipoContenedor.Nombre.Contains(texto) ||
-                (c.Descripcion != null && c.Descripcion.Contains(texto)));
-        }
-
-        return query;
+        query = query.Where(c =>
+            c.Titulo.Contains(texto) ||
+            c.TipoContenedor.Nombre.Contains(texto) ||
+            (c.Descripcion != null && c.Descripcion.Contains(texto)));
     }
+
+    if (filtro.TipoContenedorId.HasValue)
+        query = query.Where(c => c.TipoContenedorId == filtro.TipoContenedorId.Value);
+
+    if (filtro.Medida.HasValue)
+        query = query.Where(c => c.Medida == filtro.Medida.Value);
+
+    if (filtro.Condicion.HasValue)
+        query = query.Where(c => c.Condicion == filtro.Condicion.Value);
+
+    if (filtro.Modalidad.HasValue)
+        query = query.Where(c => c.Modalidad == filtro.Modalidad.Value);
+
+    if (filtro.Disponibilidad.HasValue)
+        query = query.Where(c => c.Disponibilidad == filtro.Disponibilidad.Value);
+
+    if (filtro.Destacado.HasValue)
+        query = query.Where(c => c.Destacado == filtro.Destacado.Value);
+
+    if (filtro.PrecioVentaMinimo.HasValue)
+        query = query.Where(c =>
+            c.Precio.HasValue &&
+            c.Precio.Value >= filtro.PrecioVentaMinimo.Value);
+
+    if (filtro.PrecioVentaMaximo.HasValue)
+        query = query.Where(c =>
+            c.Precio.HasValue &&
+            c.Precio.Value <= filtro.PrecioVentaMaximo.Value);
+
+    if (filtro.PrecioAlquilerMinimo.HasValue)
+        query = query.Where(c =>
+            c.PrecioAlquilerMensual.HasValue &&
+            c.PrecioAlquilerMensual.Value >= filtro.PrecioAlquilerMinimo.Value);
+
+    if (filtro.PrecioAlquilerMaximo.HasValue)
+        query = query.Where(c =>
+            c.PrecioAlquilerMensual.HasValue &&
+            c.PrecioAlquilerMensual.Value <= filtro.PrecioAlquilerMaximo.Value);
+
+    return query;
+}
 
     public async Task<(List<Contenedor> Items, int Total)> ListarAdminAsync(
         int page,
@@ -113,7 +151,7 @@ public class ContenedorRepository : IContenedorRepository
             .CountAsync(c => c.Activo && c.Destacado);
     }
 
-    // T1: consulta base para los contenedores públicos
+    // T1: consulta base para los contenedores pï¿½blicos
     private IQueryable<Contenedor> Publicos()
     {
         return _context.Contenedores
@@ -135,7 +173,7 @@ public class ContenedorRepository : IContenedorRepository
             .ToListAsync();
     }
 
-    // T1: obtener los últimos contenedores cargados
+    // T1: obtener los ï¿½ltimos contenedores cargados
     public async Task<List<Contenedor>> ListarUltimosAsync(int cantidad)
     {
         return await Publicos()
