@@ -11,6 +11,8 @@ public interface IContenedorService
 
     Task<PagedResult<ContenedorListadoDto>> ListarPublicosAsync(ContenedorFiltroDto dto);
 
+    Task<List<ContenedorSitemapDto>> ListarParaSitemapAsync();
+
     Task<PagedResult<ContenedorListadoDto>> ListarAdminAsync(int page, int pageSize);
 
     Task<List<ContenedorListadoDto>> ListarDestacadosAsync();

@@ -6,6 +6,31 @@ import BotonWhatsApp from '@/components/BotonWhatsApp';
 import Galeria from '@/components/Galeria';
 import { obtenerConfiguracion } from '@/lib/configuracion';
 import { mensajeContenedor } from '@/lib/whatsapp';
+import type { Metadata } from 'next';
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/contenedores/[slug]'>): Promise<Metadata> {
+  const { slug } = await params;
+  const contenedor = await obtenerContenedor(slug);
+
+  return {
+    title: contenedor.titulo,
+    description:
+      contenedor.descripcion ??
+      `Conocé nuestro ${contenedor.titulo}. Venta y alquiler de containers en Arista.`,
+    openGraph: {
+      title: contenedor.titulo,
+      description:
+        contenedor.descripcion ??
+        `Conocé nuestro ${contenedor.titulo}. Venta y alquiler de containers en Arista.`,
+      images: contenedor.imagenPrincipalUrl
+        ? [contenedor.imagenPrincipalUrl]
+        : [],
+      type: 'website',
+    },
+  };
+}
 
 export default function DetallePage({ params }: PageProps<'/contenedores/[slug]'>) {
   return (

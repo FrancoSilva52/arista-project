@@ -50,6 +50,17 @@ public class ContenedorRepository : IContenedorRepository
 
         return (items, total);
     }
+public async Task<List<Contenedor>> ListarParaSitemapAsync()
+{
+    return await _context.Contenedores
+        .AsNoTracking()
+        .Where(c => c.Activo
+            && c.Disponibilidad != Disponibilidad.Vendido
+            && c.Disponibilidad != Disponibilidad.Alquilado)
+        .OrderByDescending(c => c.FechaModificacion ?? c.FechaAlta)
+        .ThenByDescending(c => c.Id)
+        .ToListAsync();
+}
 
 private static IQueryable<Contenedor> AplicarFiltro(
     IQueryable<Contenedor> query,

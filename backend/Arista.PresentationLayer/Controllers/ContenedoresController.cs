@@ -23,7 +23,12 @@ public class ContenedoresController : ControllerBase
         return Ok(await _service.ListarPublicosAsync(filtro));
     }
 
-   
+    [HttpGet("sitemap")]
+public async Task<ActionResult<List<ContenedorSitemapDto>>> Sitemap()
+{
+    return Ok(await _service.ListarParaSitemapAsync());
+}
+
     [HttpGet("destacados")]
     public async Task<ActionResult<List<ContenedorListadoDto>>> Destacados()
     {

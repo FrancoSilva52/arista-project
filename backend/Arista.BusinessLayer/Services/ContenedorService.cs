@@ -122,7 +122,17 @@ var filtro = new FiltroContenedores
 
         return await ObtenerAsync(contenedor.Id);
     }
+        public async Task<List<ContenedorSitemapDto>> ListarParaSitemapAsync()
+{
+    var items = await _repository.ListarParaSitemapAsync();
 
+    return items.Select(c => new ContenedorSitemapDto
+    {
+        Id = c.Id,
+        Slug = c.Slug,
+        LastModified = c.FechaModificacion ?? c.FechaAlta
+    }).ToList();
+}
     public async Task ActualizarAsync(int id, UpdateContenedorDto dto, string usuario)
     {
         var contenedor = await _repository.ObtenerPorIdAsync(id)

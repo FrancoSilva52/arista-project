@@ -9,7 +9,10 @@ public interface IContenedorRepository
 
     Task<(List<Contenedor> Items, int Total)> ListarPublicosAsync(FiltroContenedores filtro, int page, int pageSize);
 
+    Task<List<Contenedor>> ListarParaSitemapAsync();
+
     Task<(List<Contenedor> Items, int Total)> ListarAdminAsync(int page, int pageSize);
+
 
     Task AgregarAsync(Contenedor contenedor);
 
